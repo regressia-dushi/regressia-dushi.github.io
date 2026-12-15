@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Чистый вход в 2027</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16110c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #16110c;
+    --gold: #d6b46e;
+    --gold-soft: rgba(214, 180, 110, .28);
+    --cream: #f3e9d8;
+    --muted: #b3a48d;
+    --card: rgba(255, 244, 225, .045);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(120% 50% at 50% 0%, rgba(214, 160, 90, .16), transparent 60%),
+      radial-gradient(80% 40% at 50% 100%, rgba(120, 80, 160, .10), transparent 70%),
+      var(--bg);
+    color: var(--cream);
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; justify-content: center;
+    padding: max(28px, env(safe-area-inset-top)) 18px max(36px, env(safe-area-inset-bottom));
+  }
+  main { width: 100%; max-width: 480px; }
+
+  header { text-align: center; margin-bottom: 26px; }
+  .kicker { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+  h1 {
+    margin-top: 10px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600; font-size: 38px; line-height: 1.05; letter-spacing: .01em;
+  }
+  .lead {
+    margin: 12px auto 0; max-width: 340px;
+    font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+    font-size: 19px; line-height: 1.35; color: var(--muted);
+  }
+
+  .step { margin-top: 26px; }
+  .step-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; padding: 0 4px; }
+  .step-num { font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; color: var(--gold); }
+  .step-title { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .step-when { margin-left: auto; font-size: 12px; color: var(--gold); opacity: .85; white-space: nowrap; }
+
+  .card {
+    border: 1px solid var(--gold-soft); border-radius: 18px;
+    background: var(--card);
+    padding: 16px 16px 14px;
+  }
+  .card + .card { margin-top: 10px; }
+  .card.first { background: linear-gradient(135deg, rgba(214, 180, 110, .2), rgba(214, 180, 110, .06)); border-color: rgba(214, 180, 110, .55); }
+  .row { display: flex; gap: 14px; align-items: center; }
+  .icon {
+    flex: none; width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(214, 180, 110, .13); color: var(--gold);
+    border: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .icon svg { width: 20px; height: 20px; }
+  button.icon:active { transform: scale(.94); }
+  .meta { flex: 1; min-width: 0; }
+  .name { font-weight: 600; font-size: 16px; line-height: 1.25; }
+  .hint { margin-top: 3px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+
+  .bar { margin-top: 14px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .track { position: relative; flex: 1; height: 22px; cursor: pointer; touch-action: none; }
+  .track::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 3px; border-radius: 3px; background: rgba(243, 233, 216, .14); }
+  .fill { position: absolute; left: 0; top: 10px; height: 3px; border-radius: 3px; background: var(--gold); width: 0; }
+  .knob { position: absolute; top: 5px; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: var(--cream); left: 0; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+
+  .actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    appearance: none; border: 1px solid var(--gold-soft); background: transparent; color: var(--cream);
+    font: 500 13px/1 "Manrope", system-ui, sans-serif;
+    padding: 10px 14px; border-radius: 999px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn.primary { background: var(--gold); color: #1d160e; border-color: var(--gold); font-weight: 600; }
+  .btn:active { transform: scale(.97); }
+
+  .state { margin-top: 40px; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .state a { color: var(--gold); }
+  .spinner { width: 28px; height: 28px; margin: 0 auto 14px; border-radius: 50%; border: 2px solid var(--gold-soft); border-top-color: var(--gold); animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  footer { margin-top: 34px; text-align: center; font-size: 12px; line-height: 1.5; color: rgba(179, 164, 141, .7); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">Новогодний комплект</div>
+    <h1>Чистый вход<br>в 2027</h1>
+    <p class="lead">Три аудиопрактики и два гайда, чтобы спокойно закрыть этот год и войти в новый</p>
+  </header>
+
+  <div id="loading" class="state"><div class="spinner"></div>Открываю комплект…</div>
+  <div id="message" class="state" hidden></div>
+
+  <div id="kit" hidden>
+    <section class="step">
+      <div class="card first" data-audio="intro" data-dur="2:46">
+        <div class="row">
+          <button class="icon play" aria-label="Слушать"></button>
+          <div class="meta">
+            <div class="name">Вступление</div>
+            <div class="hint">Послушай первым. Здесь я рассказываю, что в комплекте и в каком порядке все проходить.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">1</span><span class="step-title">Дом</span><span class="step-when">до 30 декабря</span></div>
+      <div class="card" data-pdf="home_pdf" data-print="home_print">
+        <div class="row">
+          <div class="icon" aria-hidden="true"></div>
+          <div class="meta">
+            <div class="name">Очищение дома перед праздником</div>
+            <div class="hint">Гайд, 11 страниц. Четыре дня и шесть шагов, от разбора вещей до порога.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" data-audio="home_audio" data-dur="5:03">
+        <div class="row">
+          <button class="icon play" aria-label="Слушать"></button>
+          <div class="meta">
+            <div class="name">Намерение для дома</div>
+            <div class="hint">Шаг 6 из гайда. Слушать стоя, у входной двери.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">2</span><span class="step-title">Закрыть год</span><span class="step-when">29 или 30 декабря</span></div>
+      <div class="card" data-audio="close_year" data-dur="15:35">
+        <div class="row">
+          <button class="icon play" aria-label="Слушать"></button>
+          <div class="meta">
+            <div class="name">Закрыть год</div>
+            <div class="hint">Один раз, вечером, когда никто не отвлекает. Лучше в наушниках.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">3</span><span class="step-title">Новогодняя ночь</span><span class="step-when">30 декабря – 1 января</span></div>
+      <div class="card" data-pdf="ritual_pdf" data-print="ritual_print">
+        <div class="row">
+          <div class="icon" aria-hidden="true"></div>
+          <div class="meta">
+            <div class="name">Ритуал новогодней ночи</div>
+            <div class="hint">Гайд, 14 страниц. В нем много места для записей, поэтому его удобнее распечатать.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">4</span><span class="step-title">Каждое утро</span><span class="step-when">с 1 января</span></div>
+      <div class="card" data-audio="shield" data-dur="5:33">
+        <div class="row">
+          <button class="icon play" aria-label="Слушать"></button>
+          <div class="meta">
+            <div class="name">Защитный щит на год</div>
+            <div class="hint">Короткая утренняя практика, можно за чаем или кофе.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Если что-то не открывается или есть вопрос, напиши в чат с ботом.<br>
+      Елена Регрессолог · @regressia.dushi
+    </footer>
+  </div>
+</main>
+
+<script>
+(function () {
+  var API = 'https://sfpdqqmdbaqevmmtjpbj.supabase.co/functions/v1/elena-kit-bot/kit';
+  var BOT = 'https://t.me/regressia_dushi_bot';
+  var tg = window.Telegram && window.Telegram.WebApp;
+  var ICON = {
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h6M10 15.5h6"/></svg>'
+  };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function show(id) { ['loading', 'message', 'kit'].forEach(function (x) { $('#' + x).hidden = x !== id; }); }
+  function message(html) { $('#message').innerHTML = html; show('message'); }
+  function fmt(t) { if (!isFinite(t) || t < 0) t = 0; t = Math.floor(t); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function openLink(url) { if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank'); }
+  function download(url, name) {
+    if (tg && tg.downloadFile && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')) {
+      try { tg.downloadFile({ url: url, file_name: name }); return; } catch (e) {}
+    }
+    openLink(url);
+  }
+
+  if (tg) {
+    try { tg.ready(); tg.expand(); tg.setHeaderColor('#16110c'); tg.setBackgroundColor('#16110c'); } catch (e) {}
+  }
+  if (!tg || !tg.initData) {
+    message('Комплект открывается в Телеграме, через бота <a href="' + BOT + '">@regressia_dushi_bot</a>.');
+    return;
+  }
+
+  fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: tg.initData }) })
+    .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+    .then(function (res) {
+      if (res.status === 403) {
+        message('Доступ к комплекту пока не открыт.<br><br>Если оплата уже отправлена, подожди немного: как только я увижу перевод, бот пришлет кнопку.');
+        return;
+      }
+      if (!res.body || !res.body.ok) { message('Не получилось открыть комплект. Закрой это окно и открой его еще раз.'); return; }
+      build(res.body.files || {});
+      show('kit');
+    })
+    .catch(function () { message('Нет связи. Проверь интернет и открой комплект еще раз.'); });
+
+  var current = null;
+
+  function build(files) {
+    $$('[data-pdf]').forEach(function (card) {
+      var f = files[card.dataset.pdf], p = files[card.dataset.print];
+      $('.icon', card).innerHTML = ICON.doc;
+      if (!f) return;
+      var a = document.createElement('div'); a.className = 'actions';
+      a.innerHTML = '<button class="btn primary">Открыть</button><button class="btn">Скачать</button>' + (p ? '<button class="btn">Для печати</button>' : '');
+      var b = $$('button', a), name = $('.name', card).textContent;
+      b[0].onclick = function () { openLink(f.url); };
+      b[1].onclick = function () { download(f.download, name + '.pdf'); };
+      if (p) b[2].onclick = function () { download(p.download, name + ' (для печати).pdf'); };
+      card.appendChild(a);
+    });
+
+    $$('[data-audio]').forEach(function (card) {
+      var id = card.dataset.audio, f = files[id], btn = $('.play', card);
+      btn.innerHTML = ICON.play;
+      if (!f) { btn.disabled = true; return; }
+      var title = $('.name', card).textContent;
+      var audio = new Audio(); audio.preload = 'metadata'; audio.src = f.url;
+      var bar = document.createElement('div'); bar.className = 'bar';
+      bar.innerHTML = '<span class="cur">0:00</span><div class="track"><div class="fill"></div><div class="knob"></div></div><span class="dur">' + (card.dataset.dur || '–:––') + '</span>';
+      var acts = document.createElement('div'); acts.className = 'actions';
+      acts.innerHTML = '<button class="btn">Скачать</button>';
+      $('button', acts).onclick = function () { download(f.download, title + '.mp3'); };
+      card.appendChild(bar); card.appendChild(acts);
+
+      var track = $('.track', bar), fill = $('.fill', bar), knob = $('.knob', bar);
+      var key = 'pos_' + id, dragging = false;
+
+      function paint(t) {
+        var d = audio.duration, p = d ? Math.min(1, t / d) : 0;
+        fill.style.width = (p * 100) + '%'; knob.style.left = (p * 100) + '%';
+        $('.cur', bar).textContent = fmt(t);
+      }
+      audio.addEventListener('loadedmetadata', function () {
+        $('.dur', bar).textContent = fmt(audio.duration);
+        var saved = parseFloat(store(key) || '0');
+        if (saved > 5 && saved < audio.duration - 10) { audio.currentTime = saved; }
+        paint(audio.currentTime);
+      });
+      audio.addEventListener('timeupdate', function () {
+        if (!dragging) paint(audio.currentTime);
+        if (Math.floor(audio.currentTime) % 5 === 0) store(key, String(audio.currentTime));
+      });
+      audio.addEventListener('play', function () { btn.innerHTML = ICON.pause; btn.setAttribute('aria-label', 'Пауза'); });
+      audio.addEventListener('pause', function () { btn.innerHTML = ICON.play; btn.setAttribute('aria-label', 'Слушать'); store(key, String(audio.currentTime)); });
+      audio.addEventListener('ended', function () { store(key, '0'); });
+
+      btn.onclick = function () {
+        if (audio.paused) {
+          if (current && current !== audio) current.pause();
+          current = audio;
+          audio.play().catch(function () {});
+          if ('mediaSession' in navigator) {
+            try { navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: 'Елена Регрессолог', album: 'Чистый вход в 2027' }); } catch (e) {}
+          }
+        } else audio.pause();
+      };
+
+      function seek(e) {
+        var r = track.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+        var p = Math.max(0, Math.min(1, x / r.width));
+        if (audio.duration) { audio.currentTime = p * audio.duration; paint(audio.currentTime); }
+      }
+      track.addEventListener('pointerdown', function (e) { dragging = true; track.setPointerCapture(e.pointerId); seek(e); });
+      track.addEventListener('pointermove', function (e) { if (dragging) seek(e); });
+      track.addEventListener('pointerup', function () { dragging = false; store(key, String(audio.currentTime)); });
+      track.addEventListener('pointercancel', function () { dragging = false; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
