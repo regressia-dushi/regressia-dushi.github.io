@@ -378,12 +378,10 @@
       if (!a) return;
       var b = $('.btns', item);
       b.innerHTML = '<button class="pill white">' + I.open + 'Открыть</button>' +
-        (pr ? '<button class="pill ghost">' + I.print + 'Для печати</button>' : '') +
-        '<button class="pill icon" aria-label="Скачать">' + I.dl + '</button>';
+        (pr ? '<button class="pill ghost">' + I.print + 'Ч/б для печати</button>' : '');
       var bs = $$('button', b);
       bs[0].onclick = function () { openLink(a.url); };
-      if (pr) bs[1].onclick = function () { download(pr.download, name + ' (для печати).pdf'); };
-      bs[bs.length - 1].onclick = function () { download(a.download, name + '.pdf'); };
+      if (pr) bs[1].onclick = function () { openLink(pr.url); };
     });
     $$('.item.audio').forEach(function (item) {
       $('.kind', item).innerHTML = '<span class="eq"><i></i><i></i><i></i></span><span class="tag ic-head">' + I.head + '</span><span>Аудио · ' + mins(+item.dataset.dur) + '</span>';
