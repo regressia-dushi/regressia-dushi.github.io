@@ -5,212 +5,293 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Чистый вход в 2027</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#121212">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
-    --bg: #ffffff;
-    --bg2: #f2f2f7;
-    --text: #000000;
-    --text2: rgba(60, 60, 67, .6);
-    --sep: rgba(60, 60, 67, .18);
-    --accent: #fa2d48;
-    --bar: rgba(249, 249, 249, .86);
-    --shadow: 0 12px 34px rgba(0, 0, 0, .22);
-  }
-  html.dark {
-    --bg: #000000;
-    --bg2: #1c1c1e;
+    --bg: #121212;
+    --card: #181818;
+    --card2: #232323;
+    --line: rgba(255, 255, 255, .08);
     --text: #ffffff;
-    --text2: rgba(235, 235, 245, .6);
-    --sep: rgba(84, 84, 88, .55);
-    --accent: #ff375f;
-    --bar: rgba(30, 30, 30, .86);
-    --shadow: 0 12px 34px rgba(0, 0, 0, .6);
+    --muted: #b3b3b3;
+    --dim: #7a7a7a;
+    --green: #1ed760;
+    --hero: #3a2d63;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
   body {
     background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    padding-bottom: calc(118px + env(safe-area-inset-bottom));
+    font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; font-size: 15px; line-height: 1.4;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  main { max-width: 560px; margin: 0 auto; }
+  svg { display: block; }
+  main { max-width: 600px; margin: 0 auto; }
 
-  /* Обложка и шапка альбома */
-  .album { padding: 22px 20px 6px; text-align: center; }
-  .art {
-    width: min(62vw, 250px); aspect-ratio: 1; margin: 0 auto; border-radius: 10px; overflow: hidden;
-    position: relative; box-shadow: var(--shadow);
+  /* ---------- Шапка ---------- */
+  .hero { padding: 28px 20px 22px; background: linear-gradient(180deg, var(--hero) 0%, #241c3d 45%, var(--bg) 100%); }
+  .cover {
+    width: min(56vw, 232px); aspect-ratio: 1; margin: 0 auto; border-radius: 6px; overflow: hidden; position: relative;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
     background:
-      radial-gradient(circle at 50% 78%, rgba(255, 196, 110, .95) 0 9%, rgba(255, 160, 80, .45) 20%, transparent 48%),
-      radial-gradient(1.5px 1.5px at 18% 22%, #fff 99%, transparent), radial-gradient(1px 1px at 72% 16%, #fff 99%, transparent),
-      radial-gradient(1.2px 1.2px at 84% 38%, #fff 99%, transparent), radial-gradient(1px 1px at 30% 44%, #fff 99%, transparent),
-      radial-gradient(1.4px 1.4px at 60% 30%, #fff 99%, transparent), radial-gradient(1px 1px at 10% 58%, #fff 99%, transparent),
+      radial-gradient(circle at 50% 80%, rgba(255, 199, 115, .95) 0 8%, rgba(255, 158, 84, .42) 20%, transparent 50%),
+      radial-gradient(1.6px 1.6px at 18% 22%, #fff 99%, transparent), radial-gradient(1px 1px at 72% 15%, #fff 99%, transparent),
+      radial-gradient(1.2px 1.2px at 85% 38%, #fff 99%, transparent), radial-gradient(1px 1px at 30% 46%, #fff 99%, transparent),
+      radial-gradient(1.4px 1.4px at 61% 30%, #fff 99%, transparent), radial-gradient(1px 1px at 9% 60%, #fff 99%, transparent),
       linear-gradient(180deg, #0f1430 0%, #262a5a 48%, #6b3f62 78%, #c9785a 100%);
   }
-  .art .t { position: absolute; left: 0; right: 0; top: 15%; color: #fff6e6; font-family: "Cormorant Garamond", Georgia, serif; }
-  .art .t1 { font-size: clamp(20px, 7vw, 28px); font-weight: 600; letter-spacing: .02em; }
-  .art .t2 { font-size: clamp(34px, 12vw, 48px); font-weight: 600; line-height: 1; margin-top: 2px; }
-  .art .t3 { position: absolute; left: 0; right: 0; bottom: 7%; font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: rgba(255, 246, 230, .8); }
-  h1 { margin-top: 20px; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
-  .artist { margin-top: 3px; font-size: 20px; color: var(--accent); }
-  .meta { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .02em; }
-  .cta { display: flex; gap: 12px; margin-top: 18px; }
-  .cta button {
-    flex: 1; height: 44px; border-radius: 10px; background: var(--bg2); color: var(--accent);
-    font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;
+  .cover .c1 { position: absolute; left: 0; right: 0; top: 14%; text-align: center; color: #fff4e2; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+  .cover .c1 b { display: block; font-size: clamp(19px, 6.4vw, 27px); font-weight: 600; letter-spacing: .02em; }
+  .cover .c1 i { display: block; font-style: normal; font-size: clamp(34px, 11.5vw, 48px); line-height: 1; margin-top: 2px; }
+  .cover .c2 { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-size: 8.5px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 244, 226, .8); }
+  h1 { margin-top: 22px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+  .by { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  .ava { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #f3c98b, #8c5c9e); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #1a1426; }
+  .meta { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .actions { margin-top: 16px; display: flex; align-items: center; gap: 14px; }
+  .actions .hint { flex: 1; font-size: 13px; color: var(--muted); line-height: 1.35; }
+  .bigplay { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #000; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .35); transition: transform .15s; }
+  .bigplay:active { transform: scale(.94); }
+  .bigplay svg { width: 24px; height: 24px; }
+
+  /* ---------- Блоки ---------- */
+  .content { padding: 4px 16px 0; }
+  .label { display: flex; align-items: center; gap: 8px; margin: 26px 4px 10px; }
+  .step-n { width: 26px; height: 26px; border-radius: 50%; background: var(--card2); color: var(--text); font-size: 13px; font-weight: 800; display: grid; place-items: center; flex: none; }
+  .label h2 { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .date { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; background: var(--card2); color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .date svg { width: 13px; height: 13px; }
+  .date.start { background: rgba(30, 215, 96, .14); color: var(--green); }
+
+  .card { background: var(--card); border-radius: 12px; overflow: hidden; }
+  .card + .card { margin-top: 8px; }
+  .item { padding: 14px; }
+  .item + .item { border-top: 1px solid var(--line); }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .thumb { flex: none; width: 52px; height: 52px; border-radius: 6px; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .thumb svg { width: 24px; height: 24px; position: relative; }
+  .thumb.audio { background: linear-gradient(160deg, #2c2856 0%, #5a3a66 60%, #b9705a 100%); color: #fff4e2; }
+  .thumb.pdf { background: #2a2a2a; color: #e9e9e9; }
+  .thumb.pdf::after { content: "PDF"; position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; font-size: 8px; font-weight: 800; letter-spacing: .08em; color: var(--muted); }
+  .thumb.pdf svg { margin-top: -8px; }
+  .info { flex: 1; min-width: 0; }
+  .name { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .kind { margin-top: 3px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .kind svg { width: 14px; height: 14px; flex: none; }
+  .tag { display: inline-flex; align-items: center; gap: 5px; }
+  .desc { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+  .play { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--text); color: #000; display: grid; place-items: center; transition: transform .15s, background .2s; }
+  .play svg { width: 18px; height: 18px; }
+  .play:active { transform: scale(.92); }
+  .item.on .play { background: var(--green); }
+  .item.on .name { color: var(--green); }
+
+  .prog { margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .prog .line { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+  .prog .line i { display: block; height: 100%; width: 0; background: var(--text); border-radius: 2px; }
+  .item.on .prog .line i { background: var(--green); }
+  .done { display: none; align-items: center; gap: 5px; color: var(--green); font-weight: 600; }
+  .done svg { width: 14px; height: 14px; }
+  .item.finished .done { display: inline-flex; }
+  .item.finished .left { display: none; }
+
+  .btns { margin-top: 12px; display: flex; gap: 8px; }
+  .pill { height: 36px; padding: 0 16px; border-radius: 18px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .pill svg { width: 16px; height: 16px; }
+  .pill.white { background: var(--text); color: #000; }
+  .pill.ghost { border: 1px solid rgba(255, 255, 255, .3); color: var(--text); }
+  .pill.icon { width: 36px; padding: 0; justify-content: center; border: 1px solid rgba(255, 255, 255, .3); }
+  .pill:active { transform: scale(.96); }
+
+  .eq { display: none; gap: 2px; align-items: flex-end; height: 12px; }
+  .eq i { width: 3px; height: 3px; background: var(--green); border-radius: 1px; animation: eq .9s ease-in-out infinite; }
+  .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; }
+  .item.on.playing .eq { display: inline-flex; }
+  .item.on.playing .kind .ic-head { display: none; }
+  @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+
+  .help { margin: 28px 4px 0; padding: 16px; border-radius: 12px; background: var(--card); display: flex; align-items: center; gap: 12px; }
+  .help p { flex: 1; font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .help p b { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+
+  /* ---------- Мини-плеер ---------- */
+  .mini {
+    position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); max-width: 584px; margin: 0 auto;
+    border-radius: 8px; background: #3a2d55; box-shadow: 0 10px 28px rgba(0, 0, 0, .5); overflow: hidden;
+    transform: translateY(150%); transition: transform .3s ease; z-index: 5;
   }
-  .cta button:active { opacity: .6; }
-  .cta svg { width: 16px; height: 16px; }
+  .mini.show { transform: none; }
+  .mini-in { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 8px; cursor: pointer; }
+  .mini-art { flex: none; width: 40px; height: 40px; border-radius: 4px; background: linear-gradient(160deg, #2c2856, #5a3a66 60%, #b9705a); display: grid; place-items: center; color: #fff4e2; }
+  .mini-art svg { width: 18px; height: 18px; }
+  .mini-txt { flex: 1; min-width: 0; }
+  .mini-t { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-s { font-size: 12.5px; color: rgba(255, 255, 255, .7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; }
+  .mini-btn svg { width: 24px; height: 24px; }
+  .mini-line { height: 2px; margin: 0 8px 6px; background: rgba(255, 255, 255, .25); border-radius: 1px; overflow: hidden; }
+  .mini-line i { display: block; height: 100%; width: 0; background: #fff; }
 
-  /* Список треков */
-  .section { margin-top: 26px; }
-  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 20px 6px; }
-  .sec-title { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
-  .sec-when { font-size: 13px; color: var(--text2); white-space: nowrap; }
-  .row {
-    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
-    padding: 0 20px; min-height: 56px; position: relative;
+  /* ---------- Полноэкранный плеер ---------- */
+  .full {
+    position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+    padding: calc(14px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, #4a3a78 0%, #2a2146 45%, #121212 100%);
+    transform: translateY(100%); transition: transform .35s cubic-bezier(.2, .8, .2, 1);
   }
-  .row::after { content: ""; position: absolute; left: 54px; right: 0; bottom: 0; height: .5px; background: var(--sep); }
-  .row:last-child::after { display: none; }
-  button.row:active { background: var(--bg2); }
-  .num { flex: none; width: 20px; text-align: center; font-size: 15px; color: var(--text2); font-variant-numeric: tabular-nums; }
-  .num svg { width: 18px; height: 18px; color: var(--accent); }
-  .body { flex: 1; min-width: 0; padding: 10px 0; }
-  .title { font-size: 16px; line-height: 1.3; }
-  .sub { margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--text2); }
-  .dur { flex: none; font-size: 14px; color: var(--text2); font-variant-numeric: tabular-nums; }
-  .row.playing .title { color: var(--accent); }
-  .doc .chips { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-  .chip { height: 30px; padding: 0 14px; border-radius: 15px; background: var(--bg2); color: var(--accent); font-size: 14px; font-weight: 600; }
-  .chip.main { background: var(--accent); color: #fff; }
-  .chip:active { opacity: .6; }
+  .full.show { transform: none; }
+  .full-top { display: flex; align-items: center; justify-content: space-between; }
+  .full-top button { width: 40px; height: 40px; display: grid; place-items: center; margin-left: -8px; }
+  .full-top svg { width: 26px; height: 26px; }
+  .full-top span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+  .full-top i { width: 40px; }
+  .full-art { flex: 1; display: grid; place-items: center; min-height: 0; padding: 18px 0; }
+  .full-art .cover { width: min(78vw, 340px, 42vh); }
+  .full-name { font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+  .full-step { margin-top: 2px; font-size: 15px; color: var(--muted); }
+  .seek { margin-top: 20px; position: relative; height: 20px; touch-action: none; cursor: pointer; }
+  .seek::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .25); }
+  .seek .fill { position: absolute; left: 0; top: 8px; height: 4px; border-radius: 2px; background: #fff; width: 0; }
+  .seek .knob { position: absolute; top: 4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #fff; left: 0; }
+  .times { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ctrls { margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 36px; }
+  .ctrls .skip { width: 48px; height: 48px; display: grid; place-items: center; }
+  .ctrls .skip svg { width: 32px; height: 32px; }
+  .ctrls .main { width: 68px; height: 68px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; }
+  .ctrls .main svg { width: 28px; height: 28px; }
+  .ctrls button:active { transform: scale(.94); }
 
-  .eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 14px; }
-  .eq i { width: 3px; height: 3px; background: var(--accent); border-radius: 1px; animation: eq 1s ease-in-out infinite; }
-  .eq i:nth-child(2) { animation-delay: -.35s; } .eq i:nth-child(3) { animation-delay: -.7s; } .eq i:nth-child(4) { animation-delay: -.2s; }
-  .paused .eq i { animation-play-state: paused; }
-  @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 14px; } }
-
-  .foot { padding: 22px 20px 0; font-size: 13px; line-height: 1.5; color: var(--text2); }
-
-  /* Мини-плеер */
-  .player {
-    position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom));
-    max-width: 544px; margin: 0 auto; border-radius: 14px;
-    background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, .18); padding: 10px 12px 8px;
-    transform: translateY(140%); transition: transform .3s ease;
-  }
-  .player.show { transform: none; }
-  .p-top { display: flex; align-items: center; gap: 10px; }
-  .p-art { flex: none; width: 44px; height: 44px; border-radius: 6px; background: linear-gradient(180deg, #0f1430, #262a5a 50%, #c9785a); position: relative; overflow: hidden; }
-  .p-art::after { content: ""; position: absolute; left: 50%; bottom: 10%; width: 40%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, #ffd28e, rgba(255, 170, 90, 0) 70%); }
-  .p-meta { flex: 1; min-width: 0; }
-  .p-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .p-sub { font-size: 13px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .p-btn { flex: none; width: 38px; height: 40px; display: grid; place-items: center; }
-  .p-btn svg { width: 26px; height: 26px; }
-  .p-skip svg { width: 24px; height: 24px; }
-  .p-bar { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 11px; color: var(--text2); font-variant-numeric: tabular-nums; }
-  .track { position: relative; flex: 1; height: 18px; touch-action: none; cursor: pointer; }
-  .track::before { content: ""; position: absolute; left: 0; right: 0; top: 7.5px; height: 3px; border-radius: 2px; background: var(--sep); }
-  .fill { position: absolute; left: 0; top: 7.5px; height: 3px; border-radius: 2px; background: var(--text2); width: 0; }
-  .track.drag .fill { background: var(--text); }
-
-  .state { padding: 50px 28px; text-align: center; color: var(--text2); font-size: 15px; line-height: 1.5; }
-  .state a { color: var(--accent); text-decoration: none; }
-  .spin { width: 26px; height: 26px; margin: 0 auto 14px; border-radius: 50%; border: 2.5px solid var(--sep); border-top-color: var(--text2); animation: r .9s linear infinite; }
+  .state { padding: 56px 28px; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .state a { color: var(--green); text-decoration: none; font-weight: 700; }
+  .spin { width: 28px; height: 28px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .15); border-top-color: var(--green); animation: r .9s linear infinite; }
   @keyframes r { to { transform: rotate(360deg); } }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-  <section class="album">
-    <div class="art" aria-hidden="true">
-      <div class="t"><div class="t1">Чистый вход</div><div class="t2">2027</div></div>
-      <div class="t3">Елена Регрессолог</div>
-    </div>
+  <header class="hero">
+    <div class="cover" aria-hidden="true"><div class="c1"><b>Чистый вход</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div>
     <h1>Чистый вход в 2027</h1>
-    <div class="artist">Елена Регрессолог</div>
+    <div class="by"><span class="ava">Е</span>Елена Регрессолог</div>
     <div class="meta">Новогодний комплект · 4 аудио · 2 гайда</div>
-    <div class="cta" id="cta" hidden>
-      <button id="playAll"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>Слушать</button>
-      <button id="toGuides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>Гайды</button>
+    <div class="actions" id="actions" hidden>
+      <div class="hint">Начни со вступления, потом иди по шагам сверху вниз. У каждого шага своя дата.</div>
+      <button class="bigplay" id="bigplay" aria-label="Слушать вступление"></button>
     </div>
-  </section>
+  </header>
 
   <div id="loading" class="state"><div class="spin"></div>Открываю комплект…</div>
   <div id="message" class="state" hidden></div>
 
-  <div id="kit" hidden>
-    <div class="section">
-      <button class="row track-row" data-audio="intro" data-dur="2:46" data-step="Вступление">
-        <span class="num">1</span>
-        <span class="body"><div class="title">Вступление</div><div class="sub">Послушай первым: что в комплекте и в каком порядке все проходить</div></span>
-        <span class="dur">2:46</span>
-      </button>
-    </div>
-
-    <div class="section" id="guides">
-      <div class="sec-head"><span class="sec-title">Шаг 1. Дом</span><span class="sec-when">до 30 декабря</span></div>
-      <div class="row doc" data-pdf="home_pdf" data-print="home_print">
-        <span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-        <span class="body"><div class="title">Очищение дома перед праздником</div><div class="sub">Гайд, 11 страниц. Четыре дня и шесть шагов, от разбора вещей до порога</div><div class="chips"></div></span>
-      </div>
-      <button class="row track-row" data-audio="home_audio" data-dur="5:03" data-step="Шаг 1. Дом">
-        <span class="num">2</span>
-        <span class="body"><div class="title">Намерение для дома</div><div class="sub">Шаг 6 из гайда. Слушать стоя, у входной двери</div></span>
-        <span class="dur">5:03</span>
-      </button>
-    </div>
-
-    <div class="section">
-      <div class="sec-head"><span class="sec-title">Шаг 2. Закрыть год</span><span class="sec-when">29 или 30 декабря</span></div>
-      <button class="row track-row" data-audio="close_year" data-dur="15:35" data-step="Шаг 2. Закрыть год">
-        <span class="num">3</span>
-        <span class="body"><div class="title">Закрыть год</div><div class="sub">Один раз, вечером, когда никто не отвлекает. Лучше в наушниках</div></span>
-        <span class="dur">15:35</span>
-      </button>
-    </div>
-
-    <div class="section">
-      <div class="sec-head"><span class="sec-title">Шаг 3. Новогодняя ночь</span><span class="sec-when">30 дек – 1 янв</span></div>
-      <div class="row doc" data-pdf="ritual_pdf" data-print="ritual_print">
-        <span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-        <span class="body"><div class="title">Ритуал новогодней ночи</div><div class="sub">Гайд, 14 страниц. В нем много места для записей, поэтому его удобнее распечатать</div><div class="chips"></div></span>
+  <div class="content" id="kit" hidden>
+    <div class="label"><h2>Начни отсюда</h2><span class="date start">Слушать первым</span></div>
+    <div class="card">
+      <div class="item audio" data-id="intro" data-dur="166" data-step="Вступление">
+        <div class="head">
+          <div class="thumb audio"></div>
+          <div class="info"><div class="name">Вступление</div><div class="kind"></div></div>
+          <button class="play" aria-label="Слушать"></button>
+        </div>
+        <div class="desc">Что в комплекте и в каком порядке все проходить, чтобы ничего не делать в спешке в последний вечер.</div>
+        <div class="prog"></div>
       </div>
     </div>
 
-    <div class="section">
-      <div class="sec-head"><span class="sec-title">Шаг 4. Каждое утро</span><span class="sec-when">с 1 января</span></div>
-      <button class="row track-row" data-audio="shield" data-dur="5:33" data-step="Шаг 4. Каждое утро">
-        <span class="num">4</span>
-        <span class="body"><div class="title">Защитный щит на год</div><div class="sub">Короткая утренняя практика, можно за чаем или кофе</div></span>
-        <span class="dur">5:33</span>
-      </button>
+    <div class="label"><span class="step-n">1</span><h2>Дом</h2><span class="date" data-cal>до 30 декабря</span></div>
+    <div class="card">
+      <div class="item pdf" data-pdf="home_pdf" data-print="home_print" data-pages="11">
+        <div class="head">
+          <div class="thumb pdf"></div>
+          <div class="info"><div class="name">Очищение дома перед праздником</div><div class="kind"></div></div>
+        </div>
+        <div class="desc">Четыре дня и шесть шагов: от разбора вещей до порога. Лучше начать за несколько дней до праздника.</div>
+        <div class="btns"></div>
+      </div>
+      <div class="item audio" data-id="home_audio" data-dur="303" data-step="Шаг 1 · Дом">
+        <div class="head">
+          <div class="thumb audio"></div>
+          <div class="info"><div class="name">Намерение для дома</div><div class="kind"></div></div>
+          <button class="play" aria-label="Слушать"></button>
+        </div>
+        <div class="desc">Это шаг 6 из гайда. Слушай стоя, у входной двери.</div>
+        <div class="prog"></div>
+      </div>
     </div>
 
-    <div class="foot">4 аудио, 29 минут · 2 гайда<br>Если что-то не открывается, напиши в чат с ботом.</div>
+    <div class="label"><span class="step-n">2</span><h2>Закрыть год</h2><span class="date" data-cal>29 или 30 декабря</span></div>
+    <div class="card">
+      <div class="item audio" data-id="close_year" data-dur="935" data-step="Шаг 2 · Закрыть год">
+        <div class="head">
+          <div class="thumb audio"></div>
+          <div class="info"><div class="name">Закрыть год</div><div class="kind"></div></div>
+          <button class="play" aria-label="Слушать"></button>
+        </div>
+        <div class="desc">Один раз, вечером, когда никто не отвлекает. Лучше в наушниках.</div>
+        <div class="prog"></div>
+      </div>
+    </div>
+
+    <div class="label"><span class="step-n">3</span><h2>Новогодняя ночь</h2><span class="date" data-cal>30 дек – 1 янв</span></div>
+    <div class="card">
+      <div class="item pdf" data-pdf="ritual_pdf" data-print="ritual_print" data-pages="14">
+        <div class="head">
+          <div class="thumb pdf"></div>
+          <div class="info"><div class="name">Ритуал новогодней ночи</div><div class="kind"></div></div>
+        </div>
+        <div class="desc">Практика с 30 декабря по 1 января. В гайде много места для записей, поэтому его удобнее распечатать.</div>
+        <div class="btns"></div>
+      </div>
+    </div>
+
+    <div class="label"><span class="step-n">4</span><h2>Каждое утро</h2><span class="date" data-cal>с 1 января</span></div>
+    <div class="card">
+      <div class="item audio" data-id="shield" data-dur="333" data-step="Шаг 4 · Каждое утро">
+        <div class="head">
+          <div class="thumb audio"></div>
+          <div class="info"><div class="name">Защитный щит на год</div><div class="kind"></div></div>
+          <button class="play" aria-label="Слушать"></button>
+        </div>
+        <div class="desc">Короткая утренняя практика. Можно слушать за чаем или кофе.</div>
+        <div class="prog"></div>
+      </div>
+    </div>
+
+    <div class="help">
+      <p><b>Нужна помощь?</b>Если что-то не открывается или есть вопрос, напиши мне в чат с ботом.</p>
+      <button class="pill ghost" id="toChat">В чат</button>
+    </div>
   </div>
 </main>
 
-<div class="player" id="player">
-  <div class="p-top">
-    <div class="p-art"></div>
-    <div class="p-meta"><div class="p-title" id="pTitle">—</div><div class="p-sub" id="pSub">Елена Регрессолог</div></div>
-    <button class="p-btn p-skip" id="back" aria-label="Назад на 15 секунд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/><text x="12" y="15.2" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui" font-weight="700">15</text></svg></button>
-    <button class="p-btn" id="toggle" aria-label="Слушать"></button>
-    <button class="p-btn p-skip" id="fwd" aria-label="Вперед на 15 секунд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><text x="12" y="15.2" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui" font-weight="700">15</text></svg></button>
+<div class="mini" id="mini">
+  <div class="mini-in" id="miniOpen">
+    <div class="mini-art"></div>
+    <div class="mini-txt"><div class="mini-t" id="miniT">—</div><div class="mini-s" id="miniS">Елена Регрессолог</div></div>
+    <button class="mini-btn" id="miniToggle" aria-label="Слушать"></button>
   </div>
-  <div class="p-bar"><span id="cur">0:00</span><div class="track" id="track"><div class="fill" id="fill"></div></div><span id="left">-0:00</span></div>
+  <div class="mini-line"><i id="miniLine"></i></div>
+</div>
+
+<div class="full" id="full" aria-hidden="true">
+  <div class="full-top"><button id="fullClose" aria-label="Свернуть"></button><span>Чистый вход в 2027</span><i></i></div>
+  <div class="full-art"><div class="cover"><div class="c1"><b>Чистый вход</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div></div>
+  <div class="full-name" id="fullName">—</div>
+  <div class="full-step" id="fullStep">Елена Регрессолог</div>
+  <div class="seek" id="seek"><div class="fill" id="seekFill"></div><div class="knob" id="seekKnob"></div></div>
+  <div class="times"><span id="tCur">0:00</span><span id="tLeft">-0:00</span></div>
+  <div class="ctrls">
+    <button class="skip" id="back" aria-label="Назад на 15 секунд"></button>
+    <button class="main" id="fullToggle" aria-label="Слушать"></button>
+    <button class="skip" id="fwd" aria-label="Вперед на 15 секунд"></button>
+  </div>
 </div>
 
 <script>
@@ -218,27 +299,46 @@
   var API = 'https://sfpdqqmdbaqevmmtjpbj.supabase.co/functions/v1/elena-kit-bot/kit';
   var BOT = 'https://t.me/regressia_dushi_bot';
   var tg = window.Telegram && window.Telegram.WebApp;
-  var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
-  var PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
-  var EQ = '<span class="eq"><i></i><i></i><i></i><i></i></span>';
-  var $ = function (s) { return document.querySelector(s); };
+  var I = {
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.2-6.8c.6-.4.6-1.2 0-1.6L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>',
+    head: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3zM3 15a2 2 0 0 0 2 2h1a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1H3z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',
+    page: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+    print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3.5h10V9M7 17H4.5V10.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V17H17"/><path d="M7 14h10v6.5H7z"/></svg>',
+    dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v3.7h3.7"/><text x="12.4" y="15" font-size="6.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="Figtree, system-ui" font-weight="800">15</text></svg>',
+    fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 3.5v3.7h-3.7"/><text x="11.6" y="15" font-size="6.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="Figtree, system-ui" font-weight="800">15</text></svg>'
+  };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function fmt(t) { if (!isFinite(t) || t < 0) t = 0; t = Math.floor(t); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  function mins(t) { var m = Math.max(1, Math.round(t / 60)); var m10 = m % 10, m100 = m % 100; var w = (m10 === 1 && m100 !== 11) ? 'минута' : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? 'минуты' : 'минут'; return m + ' ' + w; }
 
-  // Тема: светлая или темная, как в Телеграме у человека
-  var dark = tg && tg.colorScheme ? tg.colorScheme === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.classList.toggle('dark', dark);
-  var bg = dark ? '#000000' : '#ffffff';
-  if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor(bg); tg.setBackgroundColor(bg); } catch (e) {} }
+  if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#3a2d63'); tg.setBackgroundColor('#121212'); } catch (e) {} }
 
-  function show(id) { ['loading', 'message', 'kit'].forEach(function (x) { $('#' + x).hidden = x !== id; }); $('#cta').hidden = id !== 'kit'; }
+  function show(id) { ['loading', 'message', 'kit'].forEach(function (x) { $('#' + x).hidden = x !== id; }); $('#actions').hidden = id !== 'kit'; }
   function message(html) { $('#message').innerHTML = html; show('message'); }
   function openLink(url) { if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank'); }
   function download(url, name) {
     if (tg && tg.downloadFile && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')) { try { tg.downloadFile({ url: url, file_name: name }); return; } catch (e) {} }
     openLink(url);
   }
+
+  // Иконки, которые не зависят от данных
+  $$('[data-cal]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', I.cal); });
+  $('#bigplay').innerHTML = I.play;
+  $('#fullClose').innerHTML = I.down;
+  $('#back').innerHTML = I.back;
+  $('#fwd').innerHTML = I.fwd;
+  $$('.thumb.audio').forEach(function (el) { el.innerHTML = I.head; });
+  $$('.thumb.pdf').forEach(function (el) { el.innerHTML = I.doc; });
+  $('.mini-art').innerHTML = I.head;
 
   if (!tg || !tg.initData) { message('Комплект открывается в Телеграме, через бота <a href="' + BOT + '">@regressia_dushi_bot</a>.'); return; }
 
@@ -253,89 +353,117 @@
     .catch(function () { message('Нет связи. Проверь интернет и открой комплект еще раз.'); });
 
   var audio = new Audio(); audio.preload = 'metadata';
-  var files = {}, currentRow = null, dragging = false;
+  var files = {}, cur = null, dragging = false;
+
+  function pos(id) { return parseFloat(store('pos_' + id) || '0') || 0; }
+  function isDone(id) { return store('done_' + id) === '1'; }
+
+  function renderProg(item) {
+    var id = item.dataset.id, dur = (cur === item && audio.duration) ? audio.duration : +item.dataset.dur;
+    var t = (cur === item) ? audio.currentTime : pos(id);
+    var p = item.querySelector('.prog');
+    item.classList.toggle('finished', isDone(id) && t < 1);
+    var started = t > 1 || cur === item;
+    p.innerHTML = started
+      ? '<div class="line"><i style="width:' + Math.min(100, t / dur * 100) + '%"></i></div><span class="left">Осталось ' + mins(dur - t) + '</span><span class="done">' + I.check + 'Прослушано</span>'
+      : (isDone(id) ? '<span class="done">' + I.check + 'Прослушано</span>' : '');
+    p.hidden = !p.innerHTML;
+  }
 
   function build(f) {
     files = f;
-    $$('.doc').forEach(function (row) {
-      var a = files[row.dataset.pdf], p = files[row.dataset.print], name = $$('.title', row)[0].textContent, chips = $$('.chips', row)[0];
+    $$('.item.pdf').forEach(function (item) {
+      var a = files[item.dataset.pdf], pr = files[item.dataset.print], name = $('.name', item).textContent;
+      $('.kind', item).innerHTML = '<span class="tag">' + I.page + 'PDF · ' + item.dataset.pages + ' страниц</span>';
       if (!a) return;
-      chips.innerHTML = '<button class="chip main">Открыть</button><button class="chip">Скачать</button>' + (p ? '<button class="chip">Для печати</button>' : '');
-      var b = $$('button', chips);
-      b[0].onclick = function () { openLink(a.url); };
-      b[1].onclick = function () { download(a.download, name + '.pdf'); };
-      if (p) b[2].onclick = function () { download(p.download, name + ' (для печати).pdf'); };
+      var b = $('.btns', item);
+      b.innerHTML = '<button class="pill white">' + I.open + 'Открыть</button>' +
+        (pr ? '<button class="pill ghost">' + I.print + 'Для печати</button>' : '') +
+        '<button class="pill icon" aria-label="Скачать">' + I.dl + '</button>';
+      var bs = $$('button', b);
+      bs[0].onclick = function () { openLink(a.url); };
+      if (pr) bs[1].onclick = function () { download(pr.download, name + ' (для печати).pdf'); };
+      bs[bs.length - 1].onclick = function () { download(a.download, name + '.pdf'); };
     });
-    $$('.track-row').forEach(function (row) {
-      row.dataset.n = $$('.num', row)[0].textContent;
-      if (!files[row.dataset.audio]) { row.disabled = true; row.style.opacity = .4; return; }
-      row.onclick = function () { if (row === currentRow) toggle(); else load(row, true); };
+    $$('.item.audio').forEach(function (item) {
+      $('.kind', item).innerHTML = '<span class="eq"><i></i><i></i><i></i></span><span class="tag ic-head">' + I.head + '</span><span>Аудио · ' + mins(+item.dataset.dur) + '</span>';
+      $('.play', item).innerHTML = I.play;
+      renderProg(item);
+      if (!files[item.dataset.id]) { $('.play', item).disabled = true; item.style.opacity = .5; return; }
+      $('.play', item).onclick = function (e) { e.stopPropagation(); if (cur === item) toggle(); else load(item, true); };
     });
-    $('#playAll').onclick = function () { if (currentRow) toggle(); else load($$('.track-row')[0], true); };
-    $('#toGuides').onclick = function () { $('#guides').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    $('#bigplay').onclick = function () { if (cur) toggle(); else load($('.item.audio'), true); };
+    $('#toChat').onclick = function () { if (tg && tg.close) tg.close(); };
   }
 
-  function savePos() { if (currentRow && audio.currentTime) store('pos_' + currentRow.dataset.audio, String(audio.currentTime)); }
+  function savePos() { if (cur && audio.currentTime) store('pos_' + cur.dataset.id, String(audio.currentTime)); }
 
-  function load(row, play) {
+  function load(item, play) {
     savePos();
-    if (currentRow) { currentRow.classList.remove('playing', 'paused'); $$('.num', currentRow)[0].textContent = currentRow.dataset.n; }
-    currentRow = row;
-    row.classList.add('playing'); $$('.num', row)[0].innerHTML = EQ;
-    audio.src = files[row.dataset.audio].url;
-    $('#pTitle').textContent = $$('.title', row)[0].textContent;
-    $('#pSub').textContent = row.dataset.step;
-    $('#cur').textContent = '0:00';
-    $('#left').textContent = '-' + row.dataset.dur;
-    $('#fill').style.width = '0';
-    $('#player').classList.add('show');
-    var saved = parseFloat(store('pos_' + row.dataset.audio) || '0');
+    var prev = cur;
+    if (prev) { prev.classList.remove('on', 'playing'); $('.play', prev).innerHTML = I.play; }
+    cur = item;
+    if (prev) renderProg(prev);
+    item.classList.add('on');
+    audio.src = files[item.dataset.id].url;
+    var title = $('.name', item).textContent;
+    $('#miniT').textContent = title; $('#fullName').textContent = title;
+    $('#miniS').textContent = item.dataset.step; $('#fullStep').textContent = item.dataset.step;
+    $('#mini').classList.add('show');
+    var saved = pos(item.dataset.id);
     audio.addEventListener('loadedmetadata', function once() {
       audio.removeEventListener('loadedmetadata', once);
       if (saved > 5 && saved < audio.duration - 10) audio.currentTime = saved;
       paint();
     });
     if ('mediaSession' in navigator) {
-      try { navigator.mediaSession.metadata = new MediaMetadata({ title: $('#pTitle').textContent, artist: 'Елена Регрессолог', album: 'Чистый вход в 2027' }); } catch (e) {}
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: 'Елена Регрессолог', album: 'Чистый вход в 2027' }); } catch (e) {}
     }
     if (play) audio.play().catch(function () {});
-    syncButton();
+    sync(); paint();
   }
-  function toggle() { if (!currentRow) return; if (audio.paused) audio.play().catch(function () {}); else audio.pause(); }
+  function toggle() { if (!cur) return; if (audio.paused) audio.play().catch(function () {}); else audio.pause(); }
 
   function paint() {
-    var d = audio.duration || 0, t = audio.currentTime || 0;
-    $('#fill').style.width = (d ? Math.min(100, t / d * 100) : 0) + '%';
-    $('#cur').textContent = fmt(t);
-    if (d) $('#left').textContent = '-' + fmt(d - t);
+    if (!cur) return;
+    var d = audio.duration || +cur.dataset.dur, t = audio.currentTime || 0, p = Math.min(100, t / d * 100);
+    $('#miniLine').style.width = p + '%';
+    if (!dragging) { $('#seekFill').style.width = p + '%'; $('#seekKnob').style.left = p + '%'; }
+    $('#tCur').textContent = fmt(t); $('#tLeft').textContent = '-' + fmt(d - t);
+    renderProg(cur);
   }
-  function syncButton() {
-    $('#toggle').innerHTML = audio.paused ? PLAY : PAUSE;
-    $('#toggle').setAttribute('aria-label', audio.paused ? 'Слушать' : 'Пауза');
-    if (currentRow) currentRow.classList.toggle('paused', audio.paused);
+  function sync() {
+    var ic = audio.paused ? I.play : I.pause, label = audio.paused ? 'Слушать' : 'Пауза';
+    ['#miniToggle', '#fullToggle'].forEach(function (s) { $(s).innerHTML = ic; $(s).setAttribute('aria-label', label); });
+    $('#bigplay').innerHTML = ic;
+    if (cur) { $('.play', cur).innerHTML = ic; cur.classList.toggle('playing', !audio.paused); }
   }
-  syncButton();
-  audio.addEventListener('play', syncButton);
-  audio.addEventListener('pause', function () { syncButton(); savePos(); });
-  audio.addEventListener('timeupdate', function () { if (!dragging) paint(); if (Math.floor(audio.currentTime) % 5 === 0) savePos(); });
+  sync();
+  audio.addEventListener('play', sync);
+  audio.addEventListener('pause', function () { sync(); savePos(); });
+  audio.addEventListener('timeupdate', function () { paint(); if (Math.floor(audio.currentTime) % 5 === 0) savePos(); });
   audio.addEventListener('ended', function () {
-    store('pos_' + currentRow.dataset.audio, '0');
-    var rows = $$('.track-row'), i = rows.indexOf(currentRow);
-    if (i >= 0 && i < rows.length - 1) load(rows[i + 1], false); else syncButton();
+    store('done_' + cur.dataset.id, '1'); store('pos_' + cur.dataset.id, '0');
+    audio.currentTime = 0; sync(); paint();
   });
-  $('#toggle').onclick = toggle;
+
+  $('#miniToggle').onclick = function (e) { e.stopPropagation(); toggle(); };
+  $('#fullToggle').onclick = toggle;
+  $('#miniOpen').onclick = function () { $('#full').classList.add('show'); };
+  $('#fullClose').onclick = function () { $('#full').classList.remove('show'); };
   $('#back').onclick = function () { audio.currentTime = Math.max(0, audio.currentTime - 15); paint(); };
   $('#fwd').onclick = function () { if (audio.duration) audio.currentTime = Math.min(audio.duration - 1, audio.currentTime + 15); paint(); };
 
-  var track = $('#track');
-  function seek(e) {
-    var r = track.getBoundingClientRect(), p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    if (audio.duration) { audio.currentTime = p * audio.duration; paint(); }
+  var seek = $('#seek');
+  function seekTo(e) {
+    var r = seek.getBoundingClientRect(), p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    $('#seekFill').style.width = p * 100 + '%'; $('#seekKnob').style.left = p * 100 + '%';
+    if (audio.duration) audio.currentTime = p * audio.duration;
   }
-  track.addEventListener('pointerdown', function (e) { dragging = true; track.classList.add('drag'); track.setPointerCapture(e.pointerId); seek(e); });
-  track.addEventListener('pointermove', function (e) { if (dragging) seek(e); });
-  track.addEventListener('pointerup', function () { dragging = false; track.classList.remove('drag'); savePos(); });
-  track.addEventListener('pointercancel', function () { dragging = false; track.classList.remove('drag'); });
+  seek.addEventListener('pointerdown', function (e) { dragging = true; seek.setPointerCapture(e.pointerId); seekTo(e); });
+  seek.addEventListener('pointermove', function (e) { if (dragging) seekTo(e); });
+  seek.addEventListener('pointerup', function () { dragging = false; savePos(); paint(); });
+  seek.addEventListener('pointercancel', function () { dragging = false; });
 })();
 </script>
 </body>
