@@ -125,10 +125,10 @@
   .date svg { width: 13px; height: 13px; }
   .date.start { background: rgba(30, 215, 96, .14); color: var(--green); }
 
-  .card { position: relative; background: var(--card); border-radius: 12px; overflow: hidden; transition: box-shadow 600ms ease, background-color 600ms ease; }
+  .card { position: relative; background: var(--card); border-radius: 12px; overflow: hidden; transition: box-shadow 900ms ease, background-color 900ms ease; }
   .card.on { background: #1b1d1b; box-shadow: inset 0 0 0 1px rgba(30, 215, 96, .26), 0 22px 50px -24px rgba(30, 215, 96, .45); }
   .rv { opacity: 0; transform: translateY(18px); }
-  .rv.in { opacity: 1; transform: none; transition: opacity 600ms ease, transform 800ms var(--ease-out); }
+  .rv.in { opacity: 1; transform: none; transition: opacity 600ms ease, transform 800ms var(--ease-out), box-shadow 900ms ease, background-color 900ms ease; }
   .card + .card { margin-top: 8px; }
   .item { padding: 14px; }
   .item + .item { border-top: 1px solid var(--line); }
@@ -146,7 +146,7 @@
   .tag { display: inline-flex; align-items: center; gap: 5px; }
   .desc { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 
-  .play { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--text); color: #000; display: grid; place-items: center; transition: transform 180ms var(--ease-out), background-color 350ms ease, box-shadow 350ms ease; }
+  .play { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--text); color: #000; display: grid; place-items: center; transition: transform 180ms var(--ease-out), background-color 500ms ease, box-shadow 800ms ease; }
   .item.on .play { box-shadow: 0 6px 18px rgba(30, 215, 96, .3); }
   .play svg { width: 18px; height: 18px; }
   .play:active { transform: scale(.92); }
@@ -156,7 +156,10 @@
   .prog { margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .prog .line { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .14); overflow: hidden; }
   .prog .line i { display: block; height: 100%; width: 100%; background: var(--text); transform-origin: 0 50%; transform: scaleX(0); transition: transform 300ms linear; }
-  .prog { animation: fadeUp 500ms var(--ease-out) both; }
+  .prog { overflow: hidden; }
+  .prog.drop > * { animation: dropIn 560ms var(--ease-out) both; }
+  .prog.drop > .left, .prog.drop > .done { animation-delay: 90ms; }
+  @keyframes dropIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .item.on .prog .line i { background: var(--green); }
   .done { display: none; align-items: center; gap: 5px; color: var(--green); font-weight: 600; }
@@ -182,11 +185,22 @@
   .pulsing::after { animation: pulse 800ms var(--ease-out); }
   @keyframes pulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.85); } }
   .play svg, .bigplay svg, .mini-btn svg, .ctrls .main svg { animation: icIn 300ms var(--ease-out); }
+  .pp { position: relative; display: block; width: 18px; height: 18px; transition: transform 520ms cubic-bezier(.65, 0, .35, 1); }
+  .pp i { position: absolute; inset: 0; background: currentColor; transition: clip-path 520ms cubic-bezier(.65, 0, .35, 1); }
+  .pp i:first-child { clip-path: polygon(33.3% 21.7%, 58.65% 35.85%, 58.65% 64.15%, 33.3% 78.3%); }
+  .pp i:last-child { clip-path: polygon(58.65% 35.85%, 84% 50%, 84% 50%, 58.65% 64.15%); }
+  .is-on .pp { transform: rotate(180deg); }
+  .is-on .pp i:first-child { clip-path: polygon(25% 18.75%, 42.5% 18.75%, 42.5% 81.25%, 25% 81.25%); }
+  .is-on .pp i:last-child { clip-path: polygon(57.5% 18.75%, 75% 18.75%, 75% 81.25%, 57.5% 81.25%); }
+  .bigplay .pp { width: 26px; height: 26px; }
+  .mini-btn .pp { width: 26px; height: 26px; }
+  .ctrls .main .pp { width: 30px; height: 30px; }
   @keyframes icIn { from { opacity: 0; transform: scale(.6) rotate(-16deg); } to { opacity: 1; transform: none; } }
   .eq { display: none; gap: 2px; align-items: flex-end; height: 12px; }
   .eq i { width: 3px; height: 12px; background: var(--green); border-radius: 1px; transform-origin: 50% 100%; transform: scaleY(.25); animation: eq .9s ease-in-out infinite; }
   .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; }
-  .item.on.playing .eq { display: inline-flex; }
+  .item.on.playing .eq { display: inline-flex; animation: eqIn 450ms var(--ease-out) both; }
+  @keyframes eqIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
   .item.on.playing .kind .ic-head { display: none; }
   @keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
 
@@ -452,6 +466,8 @@
   var I = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.2-6.8c.6-.4.6-1.2 0-1.6L9.6 4.4C8.9 3.9 8 4.4 8 5.2z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>',
+    // Один значок на оба состояния: класс is-on у кнопки превращает треугольник в паузу
+    pp: '<span class="pp" aria-hidden="true"><i></i><i></i></span>',
     head: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3zM3 15a2 2 0 0 0 2 2h1a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1H3z"/></svg>',
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',
     page: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>',
@@ -547,7 +563,7 @@
 
   // Иконки, которые не зависят от данных
   $$('[data-cal]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', I.cal); });
-  $('#bigplay').innerHTML = I.play;
+  ['#bigplay', '#miniToggle', '#fullToggle'].forEach(function (s) { $(s).innerHTML = I.pp; });
   $('#fullClose').innerHTML = I.down;
   $('#back').innerHTML = I.back;
   $('#fwd').innerHTML = I.fwd;
@@ -561,6 +577,19 @@
   function pos(id) { return parseFloat(store('pos_' + id) || '0') || 0; }
   function isDone(id) { return store('done_' + id) === '1'; }
 
+  // Полоска прогресса раскрывается вниз: высота растет от нуля, содержимое опускается сверху
+  function expand(el) {
+    el.hidden = false;
+    if (reduce) return;
+    var h = el.scrollHeight;
+    el.classList.remove('drop'); void el.offsetWidth; el.classList.add('drop');
+    el.style.transition = 'none'; el.style.height = '0px'; el.style.marginTop = '0px';
+    void el.offsetHeight;
+    el.style.transition = 'height 520ms var(--ease-out), margin-top 520ms var(--ease-out)';
+    el.style.height = h + 'px'; el.style.marginTop = '';
+    clearTimeout(el._et);
+    el._et = setTimeout(function () { el.style.height = ''; el.style.transition = ''; }, 600);
+  }
   function renderProg(item) {
     var id = item.dataset.id, dur = (cur === item && audio.duration) ? audio.duration : +item.dataset.dur;
     var t = (cur === item) ? audio.currentTime : pos(id);
@@ -569,11 +598,15 @@
     var started = t > 1 || cur === item;
     // Полоска уже есть: только двигаем ее, без перерисовки (так движение плавное)
     var bar = started && !item.classList.contains('finished') && p.querySelector('.line i');
-    if (bar) { bar.style.transform = 'scaleX(' + Math.min(1, t / dur) + ')'; var lf = p.querySelector('.left'); if (lf) lf.textContent = 'Осталось ' + mins(dur - t); p.hidden = false; return; }
+    if (bar) { bar.style.transform = 'scaleX(' + Math.min(1, t / dur) + ')'; var lf = p.querySelector('.left'); if (lf) setText(lf, 'Осталось ' + mins(dur - t)); p.hidden = false; return; }
+    var wasHidden = p.hidden || !p.innerHTML;
     p.innerHTML = started
       ? '<div class="line"><i style="transform:scaleX(' + Math.min(1, t / dur) + ')"></i></div><span class="left">Осталось ' + mins(dur - t) + '</span><span class="done">' + I.check + 'Прослушано</span>'
       : (isDone(id) ? '<span class="done">' + I.check + 'Прослушано</span>' : '');
-    p.hidden = !p.innerHTML;
+    if (!p.innerHTML) { p.hidden = true; return; }
+    // Раскрываем с анимацией, только когда это ответ на нажатие (страница уже показана)
+    if (wasHidden && cur === item && !document.body.classList.contains('boot')) expand(p);
+    else p.hidden = false;
   }
 
   // Все, что не зависит от ответа сервера, рисуем сразу: по этой разметке строится скелетон
@@ -588,7 +621,7 @@
     });
     $$('.item.audio').forEach(function (item) {
       $('.kind', item).innerHTML = '<span class="eq"><i></i><i></i><i></i></span><span class="tag ic-head">' + I.head + '</span><span>Аудио · ' + mins(+item.dataset.dur) + '</span>';
-      $('.play', item).innerHTML = I.play;
+      $('.play', item).innerHTML = I.pp;
       renderProg(item);
       $('.play', item).onclick = function (e) { e.stopPropagation(); if (!files[item.dataset.id]) return; haptic('medium'); pulse(this); if (cur === item) toggle(); else load(item, true); };
     });
@@ -693,7 +726,7 @@
   function load(item, play) {
     savePos();
     var prev = cur;
-    if (prev) { prev.classList.remove('on', 'playing'); prev.closest('.card').classList.remove('on'); $('.play', prev).innerHTML = I.play; }
+    if (prev) { prev.classList.remove('on', 'playing'); prev.closest('.card').classList.remove('on'); $('.play', prev).classList.remove('is-on'); }
     cur = item;
     if (prev) renderProg(prev);
     item.classList.add('on'); item.closest('.card').classList.add('on');
@@ -728,10 +761,9 @@
     renderProg(cur);
   }
   function sync() {
-    var ic = audio.paused ? I.play : I.pause, label = audio.paused ? 'Слушать' : 'Пауза';
-    ['#miniToggle', '#fullToggle'].forEach(function (s) { $(s).innerHTML = ic; $(s).setAttribute('aria-label', label); });
-    $('#bigplay').innerHTML = ic;
-    if (cur) { $('.play', cur).innerHTML = ic; cur.classList.toggle('playing', !audio.paused); }
+    var on = !audio.paused, label = on ? 'Пауза' : 'Слушать';
+    ['#miniToggle', '#fullToggle', '#bigplay'].forEach(function (s) { $(s).classList.toggle('is-on', on); $(s).setAttribute('aria-label', label); });
+    if (cur) { $('.play', cur).classList.toggle('is-on', on); $('.play', cur).setAttribute('aria-label', label); cur.classList.toggle('playing', on); }
     $('#full').classList.toggle('playing', !audio.paused);
     $('#mini').classList.toggle('playing', !audio.paused);
   }
