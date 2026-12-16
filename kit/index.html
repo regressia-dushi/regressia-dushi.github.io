@@ -169,19 +169,6 @@
   .ctrls .main svg { width: 28px; height: 28px; }
   .ctrls button:active { transform: scale(.94); }
 
-  /* ---------- Фото из галереи (пробная функция, открывается 5 нажатиями на обложку) ---------- */
-  .hero .cover { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
-  .photos { padding: 14px; }
-  .photos .desc { margin-top: 0; }
-  .photos input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-  .grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .ph { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--card2); }
-  .ph canvas { display: block; width: 100%; height: 100%; }
-  .ph span { position: absolute; inset: 0; display: grid; place-items: center; padding: 6px; font-size: 11px; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
-  .ph button { position: absolute; top: 0; right: 0; width: 36px; height: 36px; display: grid; place-items: center; }
-  .ph button i { width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 0, 0, .65); display: grid; place-items: center; }
-  .ph button svg { width: 12px; height: 12px; }
-
   .state { padding: 56px 28px; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.5; }
   .state a { color: var(--green); text-decoration: none; font-weight: 700; }
   .spin { width: 28px; height: 28px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .15); border-top-color: var(--green); animation: r .9s linear infinite; }
@@ -207,15 +194,6 @@
   <div id="message" class="state" hidden></div>
 
   <div class="content" id="kit" hidden>
-    <section id="photoBox" hidden>
-      <div class="label"><h2>Фото</h2><span class="date" id="phCount" hidden></span></div>
-      <div class="card photos">
-        <div class="desc">Выбери снимки из галереи. Они остаются на телефоне и никуда не отправляются.</div>
-        <div class="btns"><button class="pill white" id="phAdd"></button><button class="pill ghost" id="phClear" hidden>Убрать все</button></div>
-        <input type="file" id="phInput" accept="image/*" multiple tabindex="-1" aria-hidden="true">
-        <div class="grid" id="phGrid" hidden></div>
-      </div>
-    </section>
     <div class="label"><h2>Начни отсюда</h2><span class="date start">Слушать первым</span></div>
     <div class="card">
       <div class="item audio" data-id="intro" data-dur="166" data-step="Вступление">
@@ -333,8 +311,6 @@
     open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="2.8"/></svg>',
     print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3.5h10V9M7 17H4.5V10.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V17H17"/><path d="M7 14h10v6.5H7z"/></svg>',
     dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
-    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
-    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v3.7h3.7"/><text x="12.4" y="15" font-size="6.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="Figtree, system-ui" font-weight="800">15</text></svg>',
@@ -488,52 +464,6 @@
   seek.addEventListener('pointermove', function (e) { if (dragging) seekTo(e); });
   seek.addEventListener('pointerup', function () { dragging = false; savePos(); paint(); });
   seek.addEventListener('pointercancel', function () { dragging = false; });
-
-  // Фото из галереи. Раздел виден только там, где 5 раз подряд нажали на обложку (еще 5 нажатий его прячут).
-  // Снимки выбирает сам человек, на сервер ничего не уходит: в памяти держим только маленькие превью.
-  var phBox = $('#photoBox'), phInput = $('#phInput'), phGrid = $('#phGrid'), taps = 0, tapTimer;
-  phBox.hidden = store('photos_on') !== '1';
-  $('.hero .cover').addEventListener('click', function () {
-    clearTimeout(tapTimer); tapTimer = setTimeout(function () { taps = 0; }, 900);
-    if (++taps < 5) return;
-    taps = 0; phBox.hidden = !phBox.hidden; store('photos_on', phBox.hidden ? '0' : '1');
-    if (!phBox.hidden) phBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-  function phSync() {
-    var n = phGrid.children.length;
-    phGrid.hidden = !n; $('#phClear').hidden = !n; $('#phCount').hidden = !n;
-    $('#phCount').textContent = 'Выбрано: ' + n;
-    $('#phAdd').innerHTML = I.plus + (n ? 'Добавить еще' : 'Добавить фото');
-  }
-  function phThumb(file, cell, next) {
-    var url = URL.createObjectURL(file), img = new Image();
-    img.onload = function () {
-      var s = 240, c = document.createElement('canvas'), w = img.naturalWidth, h = img.naturalHeight, m = Math.min(w, h);
-      c.width = c.height = s;
-      c.getContext('2d').drawImage(img, (w - m) / 2, (h - m) / 2, m, m, 0, 0, s, s);
-      cell.insertBefore(c, cell.firstChild); URL.revokeObjectURL(url); next();
-    };
-    img.onerror = function () { // формат, который браузер не умеет показывать (например, HEIC на Android)
-      var n = document.createElement('span'); n.textContent = file.name; cell.insertBefore(n, cell.firstChild);
-      URL.revokeObjectURL(url); next();
-    };
-    img.src = url;
-  }
-  $('#phAdd').onclick = function () { phInput.click(); };
-  $('#phClear').onclick = function () { phGrid.textContent = ''; phSync(); };
-  phInput.addEventListener('change', function () {
-    var jobs = Array.prototype.slice.call(phInput.files).map(function (f) {
-      var cell = document.createElement('div'), b = document.createElement('button');
-      cell.className = 'ph'; b.innerHTML = '<i>' + I.x + '</i>'; b.setAttribute('aria-label', 'Убрать фото');
-      b.onclick = function () { cell.remove(); phSync(); };
-      cell.appendChild(b); phGrid.appendChild(cell);
-      return [f, cell];
-    });
-    phInput.value = ''; // чтобы тот же снимок можно было выбрать снова
-    phSync();
-    (function next() { var j = jobs.shift(); if (!j) return; if (!j[1].isConnected) return next(); phThumb(j[0], j[1], next); })();
-  });
-  phSync();
 })();
 </script>
 </body>
