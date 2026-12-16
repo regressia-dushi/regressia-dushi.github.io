@@ -6,11 +6,14 @@
 <title>Новогодний набор 2027</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121212">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://sfpdqqmdbaqevmmtjpbj.supabase.co" crossorigin>
+<link rel="preload" href="inter-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="cormorant-v1.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
+  /* Свои файлы шрифтов: кириллица и цифры одним шрифтом, без запросов в Google */
+  @font-face { font-family: "KitSans"; src: url("inter-v1.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+  @font-face { font-family: "KitSerif"; src: url("cormorant-v1.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
   :root {
     --bg: #121212;
     --card: #181818;
@@ -34,14 +37,15 @@
   ::selection { background: transparent; }
   svg, img { -webkit-user-drag: none; }
   button svg { pointer-events: none; }
-  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); scrollbar-width: none; overscroll-behavior-y: none; touch-action: manipulation; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
   body {
     background: var(--bg); color: var(--text);
-    font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    font-family: "KitSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased; font-size: 15px; line-height: 1.4;
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   svg { display: block; }
   main { max-width: 600px; margin: 0 auto; }
 
@@ -70,11 +74,13 @@
       radial-gradient(1.4px 1.4px at 61% 30%, #fff 99%, transparent), radial-gradient(1px 1px at 9% 60%, #fff 99%, transparent),
       linear-gradient(180deg, #0f1430 0%, #262a5a 48%, #6b3f62 78%, #c9785a 100%);
   }
-  .hero .cover { animation: coverIn 1200ms var(--ease-out) both; }
+  .hero .cover { animation: coverIn 1000ms var(--ease-out) both; }
   @keyframes coverIn {
-    from { opacity: 0; transform: translateY(18px) scale(.93); filter: blur(12px); }
-    to { opacity: 1; transform: none; filter: blur(0); }
+    from { opacity: 0; transform: translateY(14px) scale(.95); }
+    to { opacity: 1; transform: none; }
   }
+  /* Пока не готовы шрифты, шапка невидима: так текст ни разу не перескакивает */
+  .boot .hero .cover, .boot .rise { opacity: 0; animation: none; }
   .cover .glow {
     position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(circle at 50% 80%, rgba(255, 214, 150, .75) 0 7%, rgba(255, 170, 100, .32) 20%, transparent 46%);
@@ -92,7 +98,7 @@
   .cover .t2 { left: 79%; top: 25%; animation-delay: -1.7s; width: 2px; height: 2px; }
   .cover .t3 { left: 66%; top: 52%; animation-delay: -2.6s; width: 2px; height: 2px; }
   @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
-  .cover .c1 { position: absolute; left: 0; right: 0; top: 14%; text-align: center; color: #fff4e2; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+  .cover .c1 { position: absolute; left: 0; right: 0; top: 14%; text-align: center; color: #fff4e2; font-family: "KitSerif", Georgia, serif; font-weight: 600; }
   .cover .c1 b { display: block; font-size: clamp(19px, 6.4vw, 27px); font-weight: 600; letter-spacing: .02em; }
   .cover .c1 i { display: block; font-style: normal; font-size: clamp(34px, 11.5vw, 48px); line-height: 1; margin-top: 2px; }
   .cover .c2 { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-size: 8.5px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 244, 226, .8); }
@@ -101,9 +107,12 @@
   .by { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   .ava { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #f3c98b, #8c5c9e); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #1a1426; }
   .meta { margin-top: 6px; font-size: 13px; color: var(--muted); }
-  .rise { animation: rise 800ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + 260ms); }
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); filter: blur(3px); } to { opacity: 1; transform: none; filter: blur(0); } }
-  .actions { margin-top: 16px; display: flex; align-items: center; gap: 14px; }
+  .rise { animation: rise 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms + 160ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  /* Место под кнопку занято сразу, поэтому ничего ниже не сдвигается, когда она появляется */
+  .actions { margin-top: 16px; display: flex; align-items: center; gap: 14px; transition: opacity 600ms ease, transform 700ms var(--ease-out); }
+  .actions.wait { opacity: 0; transform: translateY(8px); visibility: hidden; }
+  .actions.gone { display: none; }
   .actions .hint { flex: 1; font-size: 13px; color: var(--muted); line-height: 1.35; }
   .bigplay { position: relative; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #000; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(30, 215, 96, .28), 0 8px 20px rgba(0, 0, 0, .35); transition: transform 180ms var(--ease-out), box-shadow 300ms ease; }
   .bigplay:active { transform: scale(.93); }
@@ -119,9 +128,9 @@
   .date.start { background: rgba(30, 215, 96, .14); color: var(--green); }
 
   .card { background: var(--card); border-radius: 12px; overflow: hidden; transition: box-shadow 600ms ease, background-color 600ms ease; }
-  .card:has(.item.on) { background: #1b1d1b; box-shadow: inset 0 0 0 1px rgba(30, 215, 96, .26), 0 22px 50px -24px rgba(30, 215, 96, .45); }
-  .rv { opacity: 0; transform: translateY(22px) scale(.985); }
-  .rv.in { opacity: 1; transform: none; transition: opacity 700ms ease, transform 900ms var(--ease-out); }
+  .card.on { background: #1b1d1b; box-shadow: inset 0 0 0 1px rgba(30, 215, 96, .26), 0 22px 50px -24px rgba(30, 215, 96, .45); }
+  .rv { opacity: 0; transform: translateY(18px); }
+  .rv.in { opacity: 1; transform: none; transition: opacity 600ms ease, transform 800ms var(--ease-out); }
   .card + .card { margin-top: 8px; }
   .item { padding: 14px; }
   .item + .item { border-top: 1px solid var(--line); }
@@ -148,7 +157,7 @@
 
   .prog { margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .prog .line { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .14); overflow: hidden; }
-  .prog .line i { display: block; height: 100%; width: 0; background: var(--text); border-radius: 2px; transition: width 300ms linear; }
+  .prog .line i { display: block; height: 100%; width: 100%; background: var(--text); transform-origin: 0 50%; transform: scaleX(0); transition: transform 300ms linear; }
   .prog { animation: fadeUp 500ms var(--ease-out) both; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .item.on .prog .line i { background: var(--green); }
@@ -175,13 +184,13 @@
   .pulsing::after { animation: pulse 800ms var(--ease-out); }
   @keyframes pulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.85); } }
   .play svg, .bigplay svg, .mini-btn svg, .ctrls .main svg { animation: icIn 300ms var(--ease-out); }
-  @keyframes icIn { from { opacity: 0; transform: scale(.55) rotate(-20deg); filter: blur(2px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes icIn { from { opacity: 0; transform: scale(.6) rotate(-16deg); } to { opacity: 1; transform: none; } }
   .eq { display: none; gap: 2px; align-items: flex-end; height: 12px; }
-  .eq i { width: 3px; height: 3px; background: var(--green); border-radius: 1px; animation: eq .9s ease-in-out infinite; }
+  .eq i { width: 3px; height: 12px; background: var(--green); border-radius: 1px; transform-origin: 50% 100%; transform: scaleY(.25); animation: eq .9s ease-in-out infinite; }
   .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; }
   .item.on.playing .eq { display: inline-flex; }
   .item.on.playing .kind .ic-head { display: none; }
-  @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+  @keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
 
   .help { margin: 28px 4px 0; padding: 16px; border-radius: 12px; background: var(--card); display: flex; align-items: center; gap: 12px; }
   .help p { flex: 1; font-size: 14px; color: var(--muted); line-height: 1.4; }
@@ -192,7 +201,7 @@
     position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); max-width: 584px; margin: 0 auto;
     border-radius: 8px; background: #3a2d55; box-shadow: 0 10px 28px rgba(0, 0, 0, .5); overflow: hidden;
     transform: translateY(160%) scale(.96); opacity: 0; transition: transform 560ms var(--ease-drawer), opacity 300ms ease; z-index: 5;
-    -webkit-backdrop-filter: saturate(140%); backdrop-filter: saturate(140%);
+    will-change: transform;
   }
   .mini.show { transform: none; opacity: 1; }
   .mini-in { transition: transform 180ms var(--ease-out); }
@@ -209,22 +218,24 @@
   .mini-btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; }
   .mini-btn svg { width: 24px; height: 24px; }
   .mini-line { height: 2px; margin: 0 8px 6px; background: rgba(255, 255, 255, .25); border-radius: 1px; overflow: hidden; }
-  .mini-line i { display: block; height: 100%; width: 0; background: #fff; transition: width 300ms linear; }
+  .mini-line i { display: block; height: 100%; width: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); transition: transform 300ms linear; }
 
   /* ---------- Полноэкранный плеер ---------- */
   .full {
     position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
     padding: calc(14px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
     background: linear-gradient(180deg, #4a3a78 0%, #2a2146 45%, #121212 100%);
-    transform: translateY(100%); transition: transform 620ms var(--ease-drawer); isolation: isolate; overflow: hidden;
+    transform: translateY(100%); visibility: hidden; transition: transform 620ms var(--ease-drawer), visibility 0s linear 620ms;
+    isolation: isolate; overflow: hidden; will-change: transform; touch-action: none; overscroll-behavior: contain;
   }
-  .full.show { transform: none; }
+  .full.show { transform: none; visibility: visible; transition: transform 620ms var(--ease-drawer), visibility 0s; }
+  .full:not(.show) *, .full:not(.show)::before { animation-play-state: paused !important; }
   .full::before {
     content: ""; position: absolute; z-index: -1; inset: -20% -30% 30%; pointer-events: none; opacity: .5;
     background: radial-gradient(40% 34% at 50% 46%, rgba(255, 176, 110, .28), transparent 70%), radial-gradient(50% 40% at 30% 30%, rgba(150, 110, 255, .3), transparent 72%);
     transition: opacity 900ms ease;
   }
-  .full.playing::before { opacity: 1; animation: aurora 14s ease-in-out infinite alternate; }
+  .full.show.playing::before { opacity: 1; animation: aurora 14s ease-in-out infinite alternate; }
   .full .full-art, .full .full-name, .full .full-step, .full .seek, .full .times, .full .ctrls {
     opacity: 0; transform: translateY(26px); transition: opacity 400ms ease, transform 600ms var(--ease-out);
   }
@@ -247,9 +258,10 @@
   .full-step { margin-top: 2px; font-size: 15px; color: var(--muted); }
   .seek { margin-top: 20px; position: relative; height: 20px; touch-action: none; cursor: pointer; }
   .seek::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .25); }
-  .seek .fill { position: absolute; left: 0; top: 8px; height: 4px; border-radius: 2px; background: #fff; width: 0; transition: width 300ms linear; }
-  .seek .knob { position: absolute; top: 4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #fff; left: 0; transition: left 300ms linear, transform 200ms var(--ease-out); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
-  .seek.drag .fill, .seek.drag .knob { transition: transform 200ms var(--ease-out); }
+  .seek .fill { position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; background: #fff; transform-origin: 0 50%; transform: scaleX(0); transition: transform 300ms linear; }
+  .seek .rail { position: absolute; inset: 0; pointer-events: none; transform: translateX(0); transition: transform 300ms linear; }
+  .seek .knob { position: absolute; top: 4px; left: 0; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #fff; transition: transform 200ms var(--ease-out); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+  .seek.drag .fill, .seek.drag .rail { transition: none; }
   .seek.drag .knob { transform: scale(1.45); }
   .times { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .ctrls { margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 36px; }
@@ -265,8 +277,7 @@
   .topbar {
     position: fixed; left: 0; right: 0; top: 0; z-index: 4; height: 52px; display: grid; place-items: center;
     padding-top: env(safe-area-inset-top); font-size: 16px; font-weight: 800; letter-spacing: -.01em;
-    background: rgba(28, 22, 44, .72); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, .06); opacity: 0; transform: translateY(-100%);
+    background: #3a2d63; box-shadow: 0 1px 0 rgba(255, 255, 255, .07), 0 8px 24px rgba(0, 0, 0, .3); opacity: 0; transform: translateY(-100%);
     transition: opacity 300ms ease, transform 420ms var(--ease-out); pointer-events: none;
   }
   .topbar.on { opacity: 1; transform: none; }
@@ -275,12 +286,23 @@
   .spin { width: 28px; height: 28px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .15); border-top-color: var(--green); animation: r .9s linear infinite; }
   @keyframes r { to { transform: rotate(360deg); } }
   [hidden] { display: none !important; }
+  .hero.idle *, .hero.idle::before,
+  .full-open main *, .full-open main *::before, .full-open .mini * { animation-play-state: paused !important; }
+  .state { animation: fadeUp 500ms var(--ease-out) both; }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cover-wrap { animation: coverAway linear both; animation-timeline: scroll(root block); animation-range: 0px 320px; }
+      @keyframes coverAway { to { transform: translate3d(0, 96px, 0) scale(.86); opacity: .3; } }
+      .topbar { transition: none; animation: barIn linear both; animation-timeline: scroll(root block); animation-range: 270px 330px; }
+      @keyframes barIn { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
   }
 </style>
 </head>
-<body>
+<body class="boot">
 <div class="topbar" id="topbar" aria-hidden="true">Новогодний набор</div>
 <main>
   <header class="hero">
@@ -289,13 +311,13 @@
     <div class="sub rise" style="--i:1">Как правильно встретить Новый 2027 год</div>
     <div class="by rise" style="--i:2"><span class="ava">Е</span>Елена Регрессолог</div>
     <div class="meta rise" style="--i:3">4 аудио · 2 гайда</div>
-    <div class="actions rise" style="--i:4" id="actions" hidden>
+    <div class="actions wait" id="actions">
       <div class="hint">Начни со вступления, потом иди по шагам сверху вниз. У каждого шага своя дата.</div>
       <button class="bigplay" id="bigplay" aria-label="Слушать вступление"></button>
     </div>
   </header>
 
-  <div id="loading" class="state"><div class="spin"></div>Открываю набор…</div>
+  <div id="loading" class="state" hidden><div class="spin"></div>Открываю набор…</div>
   <div id="message" class="state" hidden></div>
 
   <div class="content" id="kit" hidden>
@@ -392,7 +414,7 @@
   <div class="full-art"><div class="cover"><i class="glow"></i><i class="tw t1"></i><i class="tw t2"></i><i class="tw t3"></i><div class="c1"><b>Новогодний набор</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div></div>
   <div class="full-name" id="fullName">—</div>
   <div class="full-step" id="fullStep">Елена Регрессолог</div>
-  <div class="seek" id="seek"><div class="fill" id="seekFill"></div><div class="knob" id="seekKnob"></div></div>
+  <div class="seek" id="seek"><div class="fill" id="seekFill"></div><div class="rail" id="seekRail"><div class="knob"></div></div></div>
   <div class="times"><span id="tCur">0:00</span><span id="tLeft">-0:00</span></div>
   <div class="ctrls">
     <button class="skip" id="back" aria-label="Назад на 15 секунд"></button>
@@ -418,8 +440,8 @@
     dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
-    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v3.7h3.7"/><text x="12.4" y="15" font-size="6.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="Figtree, system-ui" font-weight="800">15</text></svg>',
-    fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 3.5v3.7h-3.7"/><text x="11.6" y="15" font-size="6.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="Figtree, system-ui" font-weight="800">15</text></svg>'
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v3.7h3.7"/><text x="12.4" y="15" font-size="6.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="KitSans, system-ui" font-weight="800">15</text></svg>',
+    fwd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 3.5v3.7h-3.7"/><text x="11.6" y="15" font-size="6.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="KitSans, system-ui" font-weight="800">15</text></svg>'
   };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -428,6 +450,10 @@
   function mins(t) { var m = Math.max(1, Math.round(t / 60)); var m10 = m % 10, m100 = m % 100; var w = (m10 === 1 && m100 !== 11) ? 'минута' : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? 'минуты' : 'минут'; return m + ' ' + w; }
 
   if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#3a2d63'); tg.setBackgroundColor('#121212'); } catch (e) {} }
+  // Прокрутка вверх не сворачивает окно набора
+  if (tg && tg.disableVerticalSwipes && tg.isVersionAtLeast && tg.isVersionAtLeast('7.7')) { try { tg.disableVerticalSwipes(); } catch (e) {} }
+  // На iPhone без этого кнопки не показывают нажатие
+  document.addEventListener('touchstart', function () {}, { passive: true });
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Легкий отклик телефона на нажатия (Telegram HapticFeedback)
   function haptic(kind) {
@@ -439,33 +465,59 @@
     el.classList.remove('pulsing'); void el.offsetWidth; el.classList.add('pulsing');
     clearTimeout(el._pt); el._pt = setTimeout(function () { el.classList.remove('pulsing'); }, 850);
   }
-  // Обложка уходит при прокрутке, сверху появляется плашка с названием
-  var coverWrap = $('#coverWrap'), topbar = $('#topbar');
-  function onScroll() {
-    var y = Math.max(0, window.scrollY || 0), k = Math.min(1, y / 320);
-    if (!reduce) { coverWrap.style.transform = 'translateY(' + (y * .3).toFixed(1) + 'px) scale(' + (1 - k * .14).toFixed(3) + ')'; coverWrap.style.opacity = (1 - k * .7).toFixed(3); }
-    topbar.classList.toggle('on', y > 300);
+  // Обложка уходит при прокрутке, сверху появляется плашка с названием.
+  // Где браузер умеет делать это сам (animation-timeline), скрипт в прокрутке не участвует.
+  var coverWrap = $('#coverWrap'), topbar = $('#topbar'), hero = $('.hero');
+  var cssScroll = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
+  if (!cssScroll) {
+    var ticking = false, lastK = -1, lastOn = false;
+    var applyScroll = function () {
+      ticking = false;
+      var y = Math.max(0, window.scrollY || 0), k = Math.min(1, y / 320), on = y > 300;
+      if (!reduce && k !== lastK) {
+        lastK = k;
+        coverWrap.style.transform = 'translate3d(0,' + (k * 96).toFixed(1) + 'px,0) scale(' + (1 - k * .14).toFixed(3) + ')';
+        coverWrap.style.opacity = (1 - k * .7).toFixed(3);
+      }
+      if (on !== lastOn) { lastOn = on; topbar.classList.toggle('on', on); }
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(applyScroll); } }, { passive: true });
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  // Шапка ушла за экран: ее бесконечные анимации на паузе
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { hero.classList.toggle('idle', !es[0].isIntersecting); }).observe(hero);
+  }
   // Блоки плавно поднимаются, когда до них доходит прокрутка
-  function reveal() {
+  function reveal(base) {
     var els = $$('#kit > .label, #kit > .card, #kit > .help');
     if (reduce || !('IntersectionObserver' in window)) return;
     els.forEach(function (el) { el.classList.add('rv'); });
     var first = true;
     var io = new IntersectionObserver(function (entries) {
-      var n = 0, base = first ? 520 : 0; first = false;
+      var n = 0, b = first ? base : 0; first = false;
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        e.target.style.transitionDelay = (base + n++ * 70) + 'ms';
-        e.target.classList.add('in');
-        io.unobserve(e.target);
+        var el = e.target;
+        el.style.transitionDelay = (b + n++ * 60) + 'ms';
+        el.classList.add('in');
+        io.unobserve(el);
+        // После появления убираем служебные классы, чтобы они не мешали другим переходам
+        el.addEventListener('transitionend', function done(ev) {
+          if (ev.target !== el || ev.propertyName !== 'transform') return;
+          el.removeEventListener('transitionend', done);
+          el.classList.remove('rv', 'in'); el.style.transitionDelay = '';
+        });
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: .08 });
     els.forEach(function (el) { io.observe(el); });
   }
 
-  function show(id) { ['loading', 'message', 'kit'].forEach(function (x) { $('#' + x).hidden = x !== id; }); $('#actions').hidden = id !== 'kit'; }
+  function show(id) {
+    ['loading', 'message', 'kit'].forEach(function (x) { $('#' + x).hidden = x !== id; });
+    var a = $('#actions');
+    if (id === 'kit') { a.classList.remove('gone'); void a.offsetWidth; a.classList.remove('wait'); }
+    else if (id === 'message') a.classList.add('gone');
+  }
   function message(html) { $('#message').innerHTML = html; show('message'); }
   function openLink(url) { if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank'); }
   function download(url, name) {
@@ -483,19 +535,6 @@
   $$('.thumb.pdf').forEach(function (el) { el.innerHTML = I.doc; });
   $('.mini-art').innerHTML = I.head;
 
-  if (!tg || !tg.initData) { message('Набор открывается в Телеграме, через бота <a href="' + BOT + '">@regressia_dushi_bot</a>.'); return; }
-
-  fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: tg.initData }) })
-    .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
-    .then(function (res) {
-      if (res.status === 403) { message('Доступ к набору пока не открыт.<br><br>Если оплата уже отправлена, подожди немного: как только я увижу перевод, бот пришлет кнопку.'); return; }
-      if (!res.body || !res.body.ok) { message('Не получилось открыть набор. Закрой это окно и открой его еще раз.'); return; }
-      build(res.body.files || {});
-      show('kit');
-      reveal();
-    })
-    .catch(function () { message('Нет связи. Проверь интернет и открой набор еще раз.'); });
-
   var audio = new Audio(); audio.preload = 'metadata';
   var files = {}, cur = null, dragging = false;
 
@@ -510,9 +549,9 @@
     var started = t > 1 || cur === item;
     // Полоска уже есть: только двигаем ее, без перерисовки (так движение плавное)
     var bar = started && !item.classList.contains('finished') && p.querySelector('.line i');
-    if (bar) { bar.style.width = Math.min(100, t / dur * 100) + '%'; var lf = p.querySelector('.left'); if (lf) lf.textContent = 'Осталось ' + mins(dur - t); p.hidden = false; return; }
+    if (bar) { bar.style.transform = 'scaleX(' + Math.min(1, t / dur) + ')'; var lf = p.querySelector('.left'); if (lf) lf.textContent = 'Осталось ' + mins(dur - t); p.hidden = false; return; }
     p.innerHTML = started
-      ? '<div class="line"><i style="width:' + Math.min(100, t / dur * 100) + '%"></i></div><span class="left">Осталось ' + mins(dur - t) + '</span><span class="done">' + I.check + 'Прослушано</span>'
+      ? '<div class="line"><i style="transform:scaleX(' + Math.min(1, t / dur) + ')"></i></div><span class="left">Осталось ' + mins(dur - t) + '</span><span class="done">' + I.check + 'Прослушано</span>'
       : (isDone(id) ? '<span class="done">' + I.check + 'Прослушано</span>' : '');
     p.hidden = !p.innerHTML;
   }
@@ -527,8 +566,9 @@
       b.innerHTML = '<button class="pill white">' + I.open + 'Открыть</button>' +
         (pr ? '<button class="pill ghost">' + I.print + 'Ч/б для печати</button>' : '');
       var bs = $$('button', b);
-      bs[0].onclick = function () { haptic('light'); openLink(a.url); };
-      if (pr) bs[1].onclick = function () { haptic('light'); openLink(pr.url); };
+      // Ссылку берем в момент нажатия: она могла обновиться
+      bs[0].onclick = function () { haptic('light'); openLink(files[item.dataset.pdf].url); };
+      if (pr) bs[1].onclick = function () { haptic('light'); openLink(files[item.dataset.print].url); };
     });
     $$('.item.audio').forEach(function (item) {
       $('.kind', item).innerHTML = '<span class="eq"><i></i><i></i><i></i></span><span class="tag ic-head">' + I.head + '</span><span>Аудио · ' + mins(+item.dataset.dur) + '</span>';
@@ -546,10 +586,10 @@
   function load(item, play) {
     savePos();
     var prev = cur;
-    if (prev) { prev.classList.remove('on', 'playing'); $('.play', prev).innerHTML = I.play; }
+    if (prev) { prev.classList.remove('on', 'playing'); prev.closest('.card').classList.remove('on'); $('.play', prev).innerHTML = I.play; }
     cur = item;
     if (prev) renderProg(prev);
-    item.classList.add('on');
+    item.classList.add('on'); item.closest('.card').classList.add('on');
     audio.src = files[item.dataset.id].url;
     var title = $('.name', item).textContent;
     $('#miniT').textContent = title; $('#fullName').textContent = title;
@@ -569,12 +609,15 @@
   }
   function toggle() { if (!cur) return; if (audio.paused) audio.play().catch(function () {}); else audio.pause(); }
 
+  var miniLine = $('#miniLine'), seekFill = $('#seekFill'), seekRail = $('#seekRail'), tCur = $('#tCur'), tLeft = $('#tLeft');
+  function setText(el, v) { if (el.textContent !== v) el.textContent = v; }
+  function setSeek(p) { seekFill.style.transform = 'scaleX(' + p + ')'; seekRail.style.transform = 'translateX(' + (p * 100) + '%)'; }
   function paint() {
     if (!cur) return;
-    var d = audio.duration || +cur.dataset.dur, t = audio.currentTime || 0, p = Math.min(100, t / d * 100);
-    $('#miniLine').style.width = p + '%';
-    if (!dragging) { $('#seekFill').style.width = p + '%'; $('#seekKnob').style.left = p + '%'; }
-    $('#tCur').textContent = fmt(t); $('#tLeft').textContent = '-' + fmt(d - t);
+    var d = audio.duration || +cur.dataset.dur, t = audio.currentTime || 0, p = Math.max(0, Math.min(1, t / d));
+    miniLine.style.transform = 'scaleX(' + p + ')';
+    if (!dragging) setSeek(p);
+    setText(tCur, fmt(t)); setText(tLeft, '-' + fmt(d - t));
     renderProg(cur);
   }
   function sync() {
@@ -596,21 +639,89 @@
 
   $('#miniToggle').onclick = function (e) { e.stopPropagation(); haptic('light'); toggle(); };
   $('#fullToggle').onclick = function () { haptic('medium'); pulse(this); toggle(); };
-  $('#miniOpen').onclick = function () { haptic('light'); $('#full').classList.add('show'); };
-  $('#fullClose').onclick = function () { haptic('light'); $('#full').classList.remove('show'); };
+  // Полный плеер; системная кнопка «Назад» в Телеграме его закрывает
+  var BB = tg && tg.BackButton && tg.isVersionAtLeast && tg.isVersionAtLeast('6.1') ? tg.BackButton : null;
+  function openFull() {
+    var f = $('#full'); f.classList.add('show'); f.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('full-open');
+    if (BB) { try { BB.show(); } catch (e) {} }
+  }
+  function closeFull() {
+    var f = $('#full'); f.classList.remove('show'); f.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('full-open');
+    if (BB) { try { BB.hide(); } catch (e) {} }
+  }
+  if (BB) { try { BB.onClick(function () { haptic('light'); closeFull(); }); } catch (e) {} }
+  $('#miniOpen').onclick = function () { haptic('light'); openFull(); };
+  $('#fullClose').onclick = function () { haptic('light'); closeFull(); };
   $('#back').onclick = function () { haptic('light'); audio.currentTime = Math.max(0, audio.currentTime - 15); paint(); };
   $('#fwd').onclick = function () { haptic('light'); if (audio.duration) audio.currentTime = Math.min(audio.duration - 1, audio.currentTime + 15); paint(); };
 
   var seek = $('#seek');
   function seekTo(e) {
     var r = seek.getBoundingClientRect(), p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    $('#seekFill').style.width = p * 100 + '%'; $('#seekKnob').style.left = p * 100 + '%';
+    setSeek(p);
     if (audio.duration) audio.currentTime = p * audio.duration;
   }
   seek.addEventListener('pointerdown', function (e) { dragging = true; seek.classList.add('drag'); haptic('select'); seek.setPointerCapture(e.pointerId); seekTo(e); });
   seek.addEventListener('pointermove', function (e) { if (dragging) seekTo(e); });
   seek.addEventListener('pointerup', function () { dragging = false; seek.classList.remove('drag'); savePos(); paint(); });
   seek.addEventListener('pointercancel', function () { dragging = false; seek.classList.remove('drag'); });
+
+  // ---------- Запуск: сначала шрифты, потом одно общее появление ----------
+  var t0 = 0, dataDone = false, built = false;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  var fontsReady = (document.fonts && document.fonts.load)
+    ? Promise.race([
+        Promise.all([document.fonts.load('800 26px KitSans'), document.fonts.load('600 27px KitSerif', 'Новогодний набор 2027')]).catch(function () {}),
+        wait(1500)
+      ])
+    : Promise.resolve();
+  var heroReady = fontsReady.then(function () {
+    return new Promise(function (r) {
+      requestAnimationFrame(function () { document.body.classList.remove('boot'); t0 = performance.now(); r(); });
+    });
+  });
+  // Крутилка нужна, только если ссылки грузятся заметно долго
+  heroReady.then(function () { setTimeout(function () { if (!dataDone) show('loading'); }, 450); });
+  function fail(html) { dataDone = true; heroReady.then(function () { message(html); }); }
+
+  if (!tg || !tg.initData) { fail('Набор открывается в Телеграме, через бота <a href="' + BOT + '">@regressia_dushi_bot</a>.'); return; }
+
+  function ready(f) {
+    dataDone = true;
+    heroReady.then(function () {
+      if (built) { files = f; return; }
+      built = true;
+      build(f);
+      var el = performance.now() - t0;
+      $('#actions').style.transitionDelay = Math.max(0, 380 - el) + 'ms';
+      show('kit');
+      reveal(Math.max(0, 460 - el));
+    });
+  }
+
+  // Ссылки живут 12 часов: при повторном открытии показываем набор сразу, а свежие ссылки подтягиваем в фоне
+  var uid = (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || 'x';
+  var CK = 'kit_links_' + uid, cached = null;
+  try { cached = JSON.parse(store(CK) || 'null'); } catch (e) {}
+  if (!cached || !cached.files || !(Date.now() - cached.t < 10 * 3600 * 1000) || cached.t > Date.now()) cached = null;
+  if (cached) ready(cached.files);
+
+  // text/plain: браузер не делает лишний предварительный запрос, ответ приходит быстрее
+  fetch(API, { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ initData: tg.initData }) })
+    .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+    .then(function (res) {
+      if (res.status === 403) {
+        try { localStorage.removeItem(CK); } catch (e) {}
+        fail('Доступ к набору пока не открыт.<br><br>Если оплата уже отправлена, подожди немного: как только я увижу перевод, бот пришлет кнопку.');
+        return;
+      }
+      if (!res.body || !res.body.ok) { if (!cached) fail('Не получилось открыть набор. Закрой это окно и открой его еще раз.'); return; }
+      store(CK, JSON.stringify({ t: Date.now(), files: res.body.files || {} }));
+      ready(res.body.files || {});
+    })
+    .catch(function () { if (!cached) fail('Нет связи. Проверь интернет и открой набор еще раз.'); });
 })();
 </script>
 </body>
