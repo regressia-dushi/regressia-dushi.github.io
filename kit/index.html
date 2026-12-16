@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Чистый вход в 2027</title>
+<title>Новогодний набор 2027</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121212">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,6 +51,7 @@
   .cover .c1 i { display: block; font-style: normal; font-size: clamp(34px, 11.5vw, 48px); line-height: 1; margin-top: 2px; }
   .cover .c2 { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-size: 8.5px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 244, 226, .8); }
   h1 { margin-top: 22px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+  .sub { margin-top: 6px; font-size: 16px; font-weight: 600; line-height: 1.3; color: rgba(255, 255, 255, .86); }
   .by { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   .ava { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #f3c98b, #8c5c9e); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #1a1426; }
   .meta { margin-top: 6px; font-size: 13px; color: var(--muted); }
@@ -191,17 +192,18 @@
 <body>
 <main>
   <header class="hero">
-    <div class="cover" aria-hidden="true"><div class="c1"><b>Чистый вход</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div>
-    <h1>Чистый вход в 2027</h1>
+    <div class="cover" aria-hidden="true"><div class="c1"><b>Новогодний набор</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div>
+    <h1>Новогодний набор</h1>
+    <div class="sub">Как правильно встретить Новый 2027 год</div>
     <div class="by"><span class="ava">Е</span>Елена Регрессолог</div>
-    <div class="meta">Новогодний комплект · 4 аудио · 2 гайда</div>
+    <div class="meta">4 аудио · 2 гайда</div>
     <div class="actions" id="actions" hidden>
       <div class="hint">Начни со вступления, потом иди по шагам сверху вниз. У каждого шага своя дата.</div>
       <button class="bigplay" id="bigplay" aria-label="Слушать вступление"></button>
     </div>
   </header>
 
-  <div id="loading" class="state"><div class="spin"></div>Открываю комплект…</div>
+  <div id="loading" class="state"><div class="spin"></div>Открываю набор…</div>
   <div id="message" class="state" hidden></div>
 
   <div class="content" id="kit" hidden>
@@ -222,7 +224,7 @@
           <div class="info"><div class="name">Вступление</div><div class="kind"></div></div>
           <button class="play" aria-label="Слушать"></button>
         </div>
-        <div class="desc">Что в комплекте и в каком порядке все проходить, чтобы ничего не делать в спешке в последний вечер.</div>
+        <div class="desc">Что в наборе и в каком порядке все проходить, чтобы ничего не делать в спешке в последний вечер.</div>
         <div class="prog"></div>
       </div>
     </div>
@@ -303,8 +305,8 @@
 </div>
 
 <div class="full" id="full" aria-hidden="true">
-  <div class="full-top"><button id="fullClose" aria-label="Свернуть"></button><span>Чистый вход в 2027</span><i></i></div>
-  <div class="full-art"><div class="cover"><div class="c1"><b>Чистый вход</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div></div>
+  <div class="full-top"><button id="fullClose" aria-label="Свернуть"></button><span>Новогодний набор 2027</span><i></i></div>
+  <div class="full-art"><div class="cover"><div class="c1"><b>Новогодний набор</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div></div>
   <div class="full-name" id="fullName">—</div>
   <div class="full-step" id="fullStep">Елена Регрессолог</div>
   <div class="seek" id="seek"><div class="fill" id="seekFill"></div><div class="knob" id="seekKnob"></div></div>
@@ -364,17 +366,17 @@
   $$('.thumb.pdf').forEach(function (el) { el.innerHTML = I.doc; });
   $('.mini-art').innerHTML = I.head;
 
-  if (!tg || !tg.initData) { message('Комплект открывается в Телеграме, через бота <a href="' + BOT + '">@regressia_dushi_bot</a>.'); return; }
+  if (!tg || !tg.initData) { message('Набор открывается в Телеграме, через бота <a href="' + BOT + '">@regressia_dushi_bot</a>.'); return; }
 
   fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: tg.initData }) })
     .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
     .then(function (res) {
-      if (res.status === 403) { message('Доступ к комплекту пока не открыт.<br><br>Если оплата уже отправлена, подожди немного: как только я увижу перевод, бот пришлет кнопку.'); return; }
-      if (!res.body || !res.body.ok) { message('Не получилось открыть комплект. Закрой это окно и открой его еще раз.'); return; }
+      if (res.status === 403) { message('Доступ к набору пока не открыт.<br><br>Если оплата уже отправлена, подожди немного: как только я увижу перевод, бот пришлет кнопку.'); return; }
+      if (!res.body || !res.body.ok) { message('Не получилось открыть набор. Закрой это окно и открой его еще раз.'); return; }
       build(res.body.files || {});
       show('kit');
     })
-    .catch(function () { message('Нет связи. Проверь интернет и открой комплект еще раз.'); });
+    .catch(function () { message('Нет связи. Проверь интернет и открой набор еще раз.'); });
 
   var audio = new Audio(); audio.preload = 'metadata';
   var files = {}, cur = null, dragging = false;
@@ -439,7 +441,7 @@
       paint();
     });
     if ('mediaSession' in navigator) {
-      try { navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: 'Елена Регрессолог', album: 'Чистый вход в 2027' }); } catch (e) {}
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: 'Елена Регрессолог', album: 'Новогодний набор 2027' }); } catch (e) {}
     }
     if (play) audio.play().catch(function () {});
     sync(); paint();
