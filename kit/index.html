@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Новогодний набор 2027</title>
+<title>Чистый вход в 2027</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121212">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,6 @@
   .cover .c1 i { display: block; font-style: normal; font-size: clamp(34px, 11.5vw, 48px); line-height: 1; margin-top: 2px; }
   .cover .c2 { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-size: 8.5px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 244, 226, .8); }
   h1 { margin-top: 22px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
-  .sub { margin-top: 6px; font-size: 16px; font-weight: 600; line-height: 1.3; color: rgba(255, 255, 255, .86); }
   .by { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
   .ava { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #f3c98b, #8c5c9e); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #1a1426; }
   .meta { margin-top: 6px; font-size: 13px; color: var(--muted); }
@@ -169,6 +168,19 @@
   .ctrls .main svg { width: 28px; height: 28px; }
   .ctrls button:active { transform: scale(.94); }
 
+  /* ---------- Фото из галереи (пробная функция, открывается 5 нажатиями на обложку) ---------- */
+  .hero .cover { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .photos { padding: 14px; }
+  .photos .desc { margin-top: 0; }
+  .photos input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .ph { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--card2); }
+  .ph canvas { display: block; width: 100%; height: 100%; }
+  .ph span { position: absolute; inset: 0; display: grid; place-items: center; padding: 6px; font-size: 11px; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+  .ph button { position: absolute; top: 0; right: 0; width: 36px; height: 36px; display: grid; place-items: center; }
+  .ph button i { width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 0, 0, .65); display: grid; place-items: center; }
+  .ph button svg { width: 12px; height: 12px; }
+
   .state { padding: 56px 28px; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.5; }
   .state a { color: var(--green); text-decoration: none; font-weight: 700; }
   .spin { width: 28px; height: 28px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .15); border-top-color: var(--green); animation: r .9s linear infinite; }
@@ -179,21 +191,29 @@
 <body>
 <main>
   <header class="hero">
-    <div class="cover" aria-hidden="true"><div class="c1"><b>Новогодний набор</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div>
-    <h1>Новогодний набор</h1>
-    <div class="sub">Как правильно встретить Новый 2027 год</div>
+    <div class="cover" aria-hidden="true"><div class="c1"><b>Чистый вход</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div>
+    <h1>Чистый вход в 2027</h1>
     <div class="by"><span class="ava">Е</span>Елена Регрессолог</div>
-    <div class="meta">4 аудио · 2 гайда</div>
+    <div class="meta">Новогодний комплект · 4 аудио · 2 гайда</div>
     <div class="actions" id="actions" hidden>
       <div class="hint">Начни со вступления, потом иди по шагам сверху вниз. У каждого шага своя дата.</div>
       <button class="bigplay" id="bigplay" aria-label="Слушать вступление"></button>
     </div>
   </header>
 
-  <div id="loading" class="state"><div class="spin"></div>Открываю набор…</div>
+  <div id="loading" class="state"><div class="spin"></div>Открываю комплект…</div>
   <div id="message" class="state" hidden></div>
 
   <div class="content" id="kit" hidden>
+    <section id="photoBox" hidden>
+      <div class="label"><h2>Фото</h2><span class="date" id="phCount" hidden></span></div>
+      <div class="card photos">
+        <div class="desc">Выбери снимки из галереи. Они остаются на телефоне и никуда не отправляются.</div>
+        <div class="btns"><button class="pill white" id="phAdd"></button><button class="pill ghost" id="phClear" hidden>Убрать все</button></div>
+        <input type="file" id="phInput" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+        <div class="grid" id="phGrid" hidden></div>
+      </div>
+    </section>
     <div class="label"><h2>Начни отсюда</h2><span class="date start">Слушать первым</span></div>
     <div class="card">
       <div class="item audio" data-id="intro" data-dur="166" data-step="Вступление">
@@ -202,7 +222,7 @@
           <div class="info"><div class="name">Вступление</div><div class="kind"></div></div>
           <button class="play" aria-label="Слушать"></button>
         </div>
-        <div class="desc">Что в наборе и в каком порядке все проходить, чтобы ничего не делать в спешке в последний вечер.</div>
+        <div class="desc">Что в комплекте и в каком порядке все проходить, чтобы ничего не делать в спешке в последний вечер.</div>
         <div class="prog"></div>
       </div>
     </div>
@@ -283,8 +303,8 @@
 </div>
 
 <div class="full" id="full" aria-hidden="true">
-  <div class="full-top"><button id="fullClose" aria-label="Свернуть"></button><span>Новогодний набор 2027</span><i></i></div>
-  <div class="full-art"><div class="cover"><div class="c1"><b>Новогодний набор</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div></div>
+  <div class="full-top"><button id="fullClose" aria-label="Свернуть"></button><span>Чистый вход в 2027</span><i></i></div>
+  <div class="full-art"><div class="cover"><div class="c1"><b>Чистый вход</b><i>2027</i></div><div class="c2">Елена Регрессолог</div></div></div>
   <div class="full-name" id="fullName">—</div>
   <div class="full-step" id="fullStep">Елена Регрессолог</div>
   <div class="seek" id="seek"><div class="fill" id="seekFill"></div><div class="knob" id="seekKnob"></div></div>
@@ -311,6 +331,8 @@
     open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="2.8"/></svg>',
     print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3.5h10V9M7 17H4.5V10.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V17H17"/><path d="M7 14h10v6.5H7z"/></svg>',
     dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v3.7h3.7"/><text x="12.4" y="15" font-size="6.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="Figtree, system-ui" font-weight="800">15</text></svg>',
@@ -342,17 +364,17 @@
   $$('.thumb.pdf').forEach(function (el) { el.innerHTML = I.doc; });
   $('.mini-art').innerHTML = I.head;
 
-  if (!tg || !tg.initData) { message('Набор открывается в Телеграме, через бота <a href="' + BOT + '">@regressia_dushi_bot</a>.'); return; }
+  if (!tg || !tg.initData) { message('Комплект открывается в Телеграме, через бота <a href="' + BOT + '">@regressia_dushi_bot</a>.'); return; }
 
   fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ initData: tg.initData }) })
     .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
     .then(function (res) {
-      if (res.status === 403) { message('Доступ к набору пока не открыт.<br><br>Если оплата уже отправлена, подожди немного: как только я увижу перевод, бот пришлет кнопку.'); return; }
-      if (!res.body || !res.body.ok) { message('Не получилось открыть набор. Закрой это окно и открой его еще раз.'); return; }
+      if (res.status === 403) { message('Доступ к комплекту пока не открыт.<br><br>Если оплата уже отправлена, подожди немного: как только я увижу перевод, бот пришлет кнопку.'); return; }
+      if (!res.body || !res.body.ok) { message('Не получилось открыть комплект. Закрой это окно и открой его еще раз.'); return; }
       build(res.body.files || {});
       show('kit');
     })
-    .catch(function () { message('Нет связи. Проверь интернет и открой набор еще раз.'); });
+    .catch(function () { message('Нет связи. Проверь интернет и открой комплект еще раз.'); });
 
   var audio = new Audio(); audio.preload = 'metadata';
   var files = {}, cur = null, dragging = false;
@@ -417,7 +439,7 @@
       paint();
     });
     if ('mediaSession' in navigator) {
-      try { navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: 'Елена Регрессолог', album: 'Новогодний набор 2027' }); } catch (e) {}
+      try { navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: 'Елена Регрессолог', album: 'Чистый вход в 2027' }); } catch (e) {}
     }
     if (play) audio.play().catch(function () {});
     sync(); paint();
@@ -464,6 +486,52 @@
   seek.addEventListener('pointermove', function (e) { if (dragging) seekTo(e); });
   seek.addEventListener('pointerup', function () { dragging = false; savePos(); paint(); });
   seek.addEventListener('pointercancel', function () { dragging = false; });
+
+  // Фото из галереи. Раздел виден только там, где 5 раз подряд нажали на обложку (еще 5 нажатий его прячут).
+  // Снимки выбирает сам человек, на сервер ничего не уходит: в памяти держим только маленькие превью.
+  var phBox = $('#photoBox'), phInput = $('#phInput'), phGrid = $('#phGrid'), taps = 0, tapTimer;
+  phBox.hidden = store('photos_on') !== '1';
+  $('.hero .cover').addEventListener('click', function () {
+    clearTimeout(tapTimer); tapTimer = setTimeout(function () { taps = 0; }, 900);
+    if (++taps < 5) return;
+    taps = 0; phBox.hidden = !phBox.hidden; store('photos_on', phBox.hidden ? '0' : '1');
+    if (!phBox.hidden) phBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  function phSync() {
+    var n = phGrid.children.length;
+    phGrid.hidden = !n; $('#phClear').hidden = !n; $('#phCount').hidden = !n;
+    $('#phCount').textContent = 'Выбрано: ' + n;
+    $('#phAdd').innerHTML = I.plus + (n ? 'Добавить еще' : 'Добавить фото');
+  }
+  function phThumb(file, cell, next) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var s = 240, c = document.createElement('canvas'), w = img.naturalWidth, h = img.naturalHeight, m = Math.min(w, h);
+      c.width = c.height = s;
+      c.getContext('2d').drawImage(img, (w - m) / 2, (h - m) / 2, m, m, 0, 0, s, s);
+      cell.insertBefore(c, cell.firstChild); URL.revokeObjectURL(url); next();
+    };
+    img.onerror = function () { // формат, который браузер не умеет показывать (например, HEIC на Android)
+      var n = document.createElement('span'); n.textContent = file.name; cell.insertBefore(n, cell.firstChild);
+      URL.revokeObjectURL(url); next();
+    };
+    img.src = url;
+  }
+  $('#phAdd').onclick = function () { phInput.click(); };
+  $('#phClear').onclick = function () { phGrid.textContent = ''; phSync(); };
+  phInput.addEventListener('change', function () {
+    var jobs = Array.prototype.slice.call(phInput.files).map(function (f) {
+      var cell = document.createElement('div'), b = document.createElement('button');
+      cell.className = 'ph'; b.innerHTML = '<i>' + I.x + '</i>'; b.setAttribute('aria-label', 'Убрать фото');
+      b.onclick = function () { cell.remove(); phSync(); };
+      cell.appendChild(b); phGrid.appendChild(cell);
+      return [f, cell];
+    });
+    phInput.value = ''; // чтобы тот же снимок можно было выбрать снова
+    phSync();
+    (function next() { var j = jobs.shift(); if (!j) return; if (!j[1].isConnected) return next(); phThumb(j[0], j[1], next); })();
+  });
+  phSync();
 })();
 </script>
 </body>
