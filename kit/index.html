@@ -109,25 +109,23 @@
   .meta { margin-top: 6px; font-size: 13px; color: var(--muted); }
   .rise { animation: rise 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms + 160ms); }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  /* Место под кнопку занято сразу, поэтому ничего ниже не сдвигается, когда она появляется */
-  .actions { margin-top: 16px; display: flex; align-items: center; gap: 14px; transition: opacity 600ms ease, transform 700ms var(--ease-out); }
-  .actions.wait { opacity: 0; transform: translateY(8px); visibility: hidden; }
+  .actions { position: relative; margin-top: 16px; display: flex; align-items: center; gap: 14px; }
   .actions.gone { display: none; }
   .actions .hint { flex: 1; font-size: 13px; color: var(--muted); line-height: 1.35; }
-  .bigplay { position: relative; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #000; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(30, 215, 96, .28), 0 8px 20px rgba(0, 0, 0, .35); transition: transform 180ms var(--ease-out), box-shadow 300ms ease; }
+  .bigplay { position: relative; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #000; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(30, 215, 96, .28), 0 8px 20px rgba(0, 0, 0, .35); transition: transform 180ms var(--ease-out), box-shadow 300ms ease, opacity 450ms ease 80ms; }
   .bigplay:active { transform: scale(.93); }
   .bigplay svg { width: 24px; height: 24px; }
 
   /* ---------- Блоки ---------- */
   .content { padding: 4px 16px 0; }
-  .label { display: flex; align-items: center; gap: 8px; margin: 26px 4px 10px; }
+  .label { position: relative; display: flex; align-items: center; gap: 8px; margin: 26px 4px 10px; }
   .step-n { width: 26px; height: 26px; border-radius: 50%; background: var(--card2); color: var(--text); font-size: 13px; font-weight: 800; display: grid; place-items: center; flex: none; }
   .label h2 { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
   .date { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; background: var(--card2); color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
   .date svg { width: 13px; height: 13px; }
   .date.start { background: rgba(30, 215, 96, .14); color: var(--green); }
 
-  .card { background: var(--card); border-radius: 12px; overflow: hidden; transition: box-shadow 600ms ease, background-color 600ms ease; }
+  .card { position: relative; background: var(--card); border-radius: 12px; overflow: hidden; transition: box-shadow 600ms ease, background-color 600ms ease; }
   .card.on { background: #1b1d1b; box-shadow: inset 0 0 0 1px rgba(30, 215, 96, .26), 0 22px 50px -24px rgba(30, 215, 96, .45); }
   .rv { opacity: 0; transform: translateY(18px); }
   .rv.in { opacity: 1; transform: none; transition: opacity 600ms ease, transform 800ms var(--ease-out); }
@@ -172,7 +170,7 @@
   .pill.white { background: var(--text); color: #000; }
   .pill.ghost { border: 1px solid rgba(255, 255, 255, .3); color: var(--text); }
   .pill.icon { width: 36px; padding: 0; justify-content: center; border: 1px solid rgba(255, 255, 255, .3); }
-  .pill { transition: transform 180ms var(--ease-out), background-color 250ms ease; }
+  .pill { transition: transform 180ms var(--ease-out), background-color 250ms ease, opacity 450ms ease 80ms; }
   .pill:active { transform: scale(.96); }
   .pill.white:active { background: #e6e6e6; }
 
@@ -192,7 +190,30 @@
   .item.on.playing .kind .ic-head { display: none; }
   @keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
 
-  .help { margin: 28px 4px 0; padding: 16px; border-radius: 12px; background: var(--card); display: flex; align-items: center; gap: 12px; }
+  .help { position: relative; margin: 28px 4px 0; padding: 16px; border-radius: 12px; background: var(--card); display: flex; align-items: center; gap: 12px; }
+
+  /* ---------- Скелетон загрузки ----------
+     Пока сервер не ответил, список уже стоит на своих местах, но текст скрыт, а поверх него лежат плашки
+     ровно по строкам будущего текста. Поэтому при замене ничего не сдвигается: плашки гаснут, текст проявляется. */
+  .boot #kit { opacity: 0; }
+  .loading { pointer-events: none; }
+  .head, .desc, .btns, .prog, .label > *, .help > p, .actions > .hint { transition: opacity 450ms ease 80ms; }
+  #kit.loading .head, #kit.loading .desc, #kit.loading .btns, #kit.loading .prog,
+  #kit.loading .label > :not(.skl), #kit.loading .help > :not(.skl), .actions.loading > :not(.skl) { opacity: 0; }
+  .skl {
+    position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+    background: rgba(255, 255, 255, .075); transition: opacity 320ms ease;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  }
+  .actions .skl { background: rgba(255, 255, 255, .1); }
+  .skl.out { opacity: 0; }
+  /* Блик: одна волна на весь экран. Слой шириной в экран выровнен по его левому краю, поэтому во всех блоках он идет синхронно */
+  .skl .shine {
+    position: absolute; top: 0; bottom: 0; left: var(--x, 0); width: 100vw; will-change: transform;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, .1) 50%, rgba(255, 255, 255, 0) 68%);
+    transform: translateX(-100%); animation: shimmer 2.1s cubic-bezier(.45, 0, .25, 1) infinite; animation-delay: var(--d, 0s);
+  }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 72%, 100% { transform: translateX(100%); } }
   .help p { flex: 1; font-size: 14px; color: var(--muted); line-height: 1.4; }
   .help p b { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
 
@@ -298,6 +319,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .skl .shine { display: none; }
     *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
   }
 </style>
@@ -311,16 +333,15 @@
     <div class="sub rise" style="--i:1">Как правильно встретить Новый 2027 год</div>
     <div class="by rise" style="--i:2"><span class="ava">Е</span>Елена Регрессолог</div>
     <div class="meta rise" style="--i:3">4 аудио · 2 гайда</div>
-    <div class="actions wait" id="actions">
+    <div class="actions rise loading" style="--i:4" id="actions" aria-busy="true">
       <div class="hint">Начни со вступления, потом иди по шагам сверху вниз. У каждого шага своя дата.</div>
       <button class="bigplay" id="bigplay" aria-label="Слушать вступление"></button>
     </div>
   </header>
 
-  <div id="loading" class="state" hidden><div class="spin"></div>Открываю набор…</div>
   <div id="message" class="state" hidden></div>
 
-  <div class="content" id="kit" hidden>
+  <div class="content loading" id="kit" aria-busy="true">
     <div class="label"><h2>Начни отсюда</h2><span class="date start">Слушать первым</span></div>
     <div class="card">
       <div class="item audio" data-id="intro" data-dur="166" data-step="Вступление">
@@ -513,10 +534,9 @@
   }
 
   function show(id) {
-    ['loading', 'message', 'kit'].forEach(function (x) { $('#' + x).hidden = x !== id; });
-    var a = $('#actions');
-    if (id === 'kit') { a.classList.remove('gone'); void a.offsetWidth; a.classList.remove('wait'); }
-    else if (id === 'message') a.classList.add('gone');
+    $('#message').hidden = id !== 'message';
+    $('#kit').hidden = id !== 'kit';
+    $('#actions').classList.toggle('gone', id !== 'kit');
   }
   function message(html) { $('#message').innerHTML = html; show('message'); }
   function openLink(url) { if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank'); }
@@ -556,30 +576,117 @@
     p.hidden = !p.innerHTML;
   }
 
-  function build(f) {
-    files = f;
+  // Все, что не зависит от ответа сервера, рисуем сразу: по этой разметке строится скелетон
+  function prepare() {
     $$('.item.pdf').forEach(function (item) {
-      var a = files[item.dataset.pdf], pr = files[item.dataset.print], name = $('.name', item).textContent;
       $('.kind', item).innerHTML = '<span class="tag">' + I.page + 'PDF · ' + item.dataset.pages + ' страниц</span>';
-      if (!a) return;
-      var b = $('.btns', item);
-      b.innerHTML = '<button class="pill white">' + I.open + 'Открыть</button>' +
-        (pr ? '<button class="pill ghost">' + I.print + 'Ч/б для печати</button>' : '');
-      var bs = $$('button', b);
+      $('.btns', item).innerHTML = '<button class="pill white">' + I.open + 'Открыть</button><button class="pill ghost">' + I.print + 'Ч/б для печати</button>';
+      var bs = $$('.btns button', item);
       // Ссылку берем в момент нажатия: она могла обновиться
-      bs[0].onclick = function () { haptic('light'); openLink(files[item.dataset.pdf].url); };
-      if (pr) bs[1].onclick = function () { haptic('light'); openLink(files[item.dataset.print].url); };
+      bs[0].onclick = function () { var f = files[item.dataset.pdf]; if (!f) return; haptic('light'); openLink(f.url); };
+      bs[1].onclick = function () { var f = files[item.dataset.print]; if (!f) return; haptic('light'); openLink(f.url); };
     });
     $$('.item.audio').forEach(function (item) {
       $('.kind', item).innerHTML = '<span class="eq"><i></i><i></i><i></i></span><span class="tag ic-head">' + I.head + '</span><span>Аудио · ' + mins(+item.dataset.dur) + '</span>';
       $('.play', item).innerHTML = I.play;
       renderProg(item);
-      if (!files[item.dataset.id]) { $('.play', item).disabled = true; item.style.opacity = .5; return; }
-      $('.play', item).onclick = function (e) { e.stopPropagation(); haptic('medium'); pulse(this); if (cur === item) toggle(); else load(item, true); };
+      $('.play', item).onclick = function (e) { e.stopPropagation(); if (!files[item.dataset.id]) return; haptic('medium'); pulse(this); if (cur === item) toggle(); else load(item, true); };
     });
-    $('#bigplay').onclick = function () { haptic('medium'); pulse(this); if (cur) toggle(); else load($('.item.audio'), true); };
+    $('#bigplay').onclick = function () {
+      var first = $('.item.audio'); if (!cur && !files[first.dataset.id]) return;
+      haptic('medium'); pulse(this); if (cur) toggle(); else load(first, true);
+    };
     $('#toChat').onclick = function () { if (tg && tg.close) tg.close(); };
   }
+  // Ответ сервера: убираем то, чего нет
+  function build(f) {
+    files = f;
+    $$('.item.pdf').forEach(function (item) {
+      if (!files[item.dataset.pdf]) { $('.btns', item).innerHTML = ''; return; }
+      var bs = $$('.btns button', item);
+      if (!files[item.dataset.print] && bs[1]) bs[1].remove();
+    });
+    $$('.item.audio').forEach(function (item) {
+      if (!files[item.dataset.id]) { $('.play', item).disabled = true; item.style.opacity = .5; }
+    });
+  }
+
+  // ---------- Скелетон ----------
+  // Плашки строятся по настоящей разметке: каждая строка текста, обложка, кнопка и метка дают свою фигуру.
+  // Фигуры одного блока собираются в одну маску, а по ней проходит общий блик: так быстрее, чем анимировать каждую плашку.
+  var skelOn = false;
+  function skeleton() {
+    $$('.skl').forEach(function (s) { s.remove(); });
+    skelOn = true;
+    var vh = window.innerHeight || 700;
+    var groups = [$('#actions')].concat($$('#kit > .label, #kit > .card, #kit > .help'));
+    groups.forEach(function (g) {
+      var G = g.getBoundingClientRect();
+      if (!G.width || !G.height) return;
+      var shapes = [];
+      function add(x, y, w, h, r) {
+        if (w < 1 || h < 1) return;
+        shapes.push('<rect x="' + (x - G.left).toFixed(1) + '" y="' + (y - G.top).toFixed(1) + '" width="' + w.toFixed(1) +
+          '" height="' + h.toFixed(1) + '" rx="' + Math.min(r, h / 2, w / 2).toFixed(1) + '"/>');
+      }
+      function box(el, r) {
+        if (!el) return;
+        var b = el.getBoundingClientRect();
+        if (b.width && b.height) add(b.left, b.top, b.width, b.height, r == null ? 999 : r);
+      }
+      // Строка текста: плашка по ширине строки, высотой около двух третей кегля, со скругленными краями
+      function text(el, range) {
+        if (!el) return;
+        var fs = parseFloat(getComputedStyle(el).fontSize) || 14, h = Math.max(7, Math.round(fs * .64));
+        var rg = range;
+        if (!rg) { rg = document.createRange(); rg.selectNodeContents(el); }
+        var rows = [];
+        Array.prototype.forEach.call(rg.getClientRects(), function (c) {
+          if (c.width < 2 || c.height < 2) return;
+          var cy = c.top + c.height / 2, row = null;
+          for (var i = 0; i < rows.length; i++) if (Math.abs(rows[i].cy - cy) < fs * .5) { row = rows[i]; break; }
+          if (row) { row.l = Math.min(row.l, c.left); row.r = Math.max(row.r, c.right); }
+          else rows.push({ l: c.left, r: c.right, cy: cy });
+        });
+        rows.forEach(function (w) { add(w.l, w.cy - h / 2, w.r - w.l, h, 999); });
+      }
+      if (g.id === 'actions') { text($('.hint', g)); box($('#bigplay')); }
+      else if (g.classList.contains('label')) { box($('.step-n', g)); text($('h2', g)); box($('.date', g)); }
+      else if (g.classList.contains('help')) {
+        var p = $('p', g), b = $('b', p), rg = document.createRange();
+        text(b); rg.setStartAfter(b); rg.setEnd(p, p.childNodes.length); text(p, rg); box($('.pill', g));
+      } else $$('.item', g).forEach(function (it) {
+        box($('.thumb', it), 6); text($('.name', it)); text($('.kind', it)); box($('.play', it));
+        text($('.desc', it)); $$('.btns .pill', it).forEach(function (pl) { box(pl); });
+        var pr = $('.prog', it);
+        if (pr && !pr.hidden) { box($('.line', pr), 2); text($('.left', pr)); text($('.done', pr)); }
+      });
+      if (!shapes.length) return;
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + G.width.toFixed(1) + '" height="' + G.height.toFixed(1) +
+        '" viewBox="0 0 ' + G.width.toFixed(1) + ' ' + G.height.toFixed(1) + '">' + shapes.join('') + '</svg>';
+      var url = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+      var layer = document.createElement('div');
+      layer.className = 'skl'; layer.setAttribute('aria-hidden', 'true');
+      layer.style.webkitMaskImage = url; layer.style.maskImage = url;
+      // Чем ниже блок, тем позже по нему проходит блик: волна идет по экрану наискосок
+      var d = Math.min(.45, Math.max(0, G.top / vh * .3));
+      layer.innerHTML = '<span class="shine" style="--x:' + (-G.left).toFixed(1) + 'px;--d:' + d.toFixed(3) + 's"></span>';
+      g.appendChild(layer);
+    });
+  }
+  // Скелетон уходит: плашки гаснут, текст проявляется на тех же местах
+  function unload(fade) {
+    [$('#kit'), $('#actions')].forEach(function (el) { el.classList.remove('loading'); el.removeAttribute('aria-busy'); });
+    skelOn = false;
+    $$('.skl').forEach(function (s) {
+      if (!fade) { s.remove(); return; }
+      s.classList.add('out'); setTimeout(function () { s.remove(); }, 400);
+    });
+  }
+  var skelTimer = 0;
+  function reskeleton() { clearTimeout(skelTimer); skelTimer = setTimeout(function () { if (skelOn) skeleton(); }, 150); }
+  window.addEventListener('resize', reskeleton);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', reskeleton);
 
   function savePos() { if (cur && audio.currentTime) store('pos_' + cur.dataset.id, String(audio.currentTime)); }
 
@@ -677,27 +784,35 @@
         wait(1500)
       ])
     : Promise.resolve();
+  prepare();
   var heroReady = fontsReady.then(function () {
     return new Promise(function (r) {
-      requestAnimationFrame(function () { document.body.classList.remove('boot'); t0 = performance.now(); r(); });
+      requestAnimationFrame(function () {
+        // Сервер еще не ответил: список показываем скелетоном
+        if (!dataDone) skeleton();
+        document.body.classList.remove('boot'); t0 = performance.now();
+        reveal(460);
+        r();
+      });
     });
   });
-  // Крутилка нужна, только если ссылки грузятся заметно долго
-  heroReady.then(function () { setTimeout(function () { if (!dataDone) show('loading'); }, 450); });
-  function fail(html) { dataDone = true; heroReady.then(function () { message(html); }); }
+  function fail(html) { dataDone = true; heroReady.then(function () { unload(false); message(html); }); }
 
   if (!tg || !tg.initData) { fail('Набор открывается в Телеграме, через бота <a href="' + BOT + '">@regressia_dushi_bot</a>.'); return; }
 
   function ready(f) {
     dataDone = true;
+    // Данные пришли раньше, чем появилась страница: скелетон не нужен вовсе
+    if (!skelOn) unload(false);
     heroReady.then(function () {
       if (built) { files = f; return; }
       built = true;
       build(f);
-      var el = performance.now() - t0;
-      $('#actions').style.transitionDelay = Math.max(0, 380 - el) + 'ms';
-      show('kit');
-      reveal(Math.max(0, 460 - el));
+      if (!skelOn) return;
+      var now = performance.now();
+      // Скелетон еще не успели увидеть: меняем сразу. Уже виден: держим его не меньше 0,6 с, чтобы не мигал
+      if (now < t0 + 380) unload(false);
+      else setTimeout(function () { unload(true); }, Math.max(0, t0 + 400 + 600 - now));
     });
   }
 
