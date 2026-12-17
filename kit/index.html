@@ -353,7 +353,7 @@
     <div class="by rise" style="--i:2"><span class="ava">Е</span>Елена Регрессолог</div>
     <div class="meta rise" style="--i:3">4 аудио · 2 гайда</div>
     <div class="actions rise loading" style="--i:4" id="actions" aria-busy="true">
-      <div class="hint">Начни со вступления, потом иди по шагам сверху вниз. У каждого шага своя дата.</div>
+      <div class="hint">Начните со вступления, потом идите по шагам сверху вниз. У каждого шага своя дата.</div>
       <button class="bigplay" id="bigplay" aria-label="Слушать вступление"></button>
     </div>
   </header>
@@ -361,7 +361,7 @@
   <div id="message" class="state" hidden></div>
 
   <div class="content loading" id="kit" aria-busy="true">
-    <div class="label"><h2>Начни отсюда</h2><span class="date start">Слушать первым</span></div>
+    <div class="label"><h2>Начните отсюда</h2><span class="date start">Слушать первым</span></div>
     <div class="card">
       <div class="item audio" data-id="intro" data-dur="166" data-step="Вступление">
         <div class="head">
@@ -390,7 +390,7 @@
           <div class="info"><div class="name">Намерение для дома</div><div class="kind"></div></div>
           <button class="play" aria-label="Слушать"></button>
         </div>
-        <div class="desc">Это шаг 6 из гайда. Слушай стоя, у входной двери.</div>
+        <div class="desc">Это шаг 6 из гайда. Слушайте стоя, у входной двери.</div>
         <div class="prog"></div>
       </div>
     </div>
@@ -434,7 +434,7 @@
     </div>
 
     <div class="help">
-      <p><b>Нужна помощь?</b>Если что-то не открывается или есть вопрос, напиши мне в чат с ботом.</p>
+      <p><b>Нужна помощь?</b>Если что-то не открывается или есть вопрос, напишите мне в чат с ботом.</p>
       <button class="pill ghost" id="toChat">В чат</button>
     </div>
   </div>
@@ -880,14 +880,14 @@
     .then(function (res) {
       if (res.status === 403) {
         try { localStorage.removeItem(CK); } catch (e) {}
-        fail('Доступ к набору пока не открыт.<br><br>Если оплата уже отправлена, подожди немного: как только я увижу перевод, бот пришлет кнопку.<button class="cta" id="goPay" type="button">Перейти к оплате</button>');
+        fail('Доступ к набору пока не открыт.<br><br>Если оплата уже отправлена, подождите немного: как только я увижу перевод, бот пришлет кнопку.<button class="cta" id="goPay" type="button">Перейти к оплате</button>');
         return;
       }
-      if (!res.body || !res.body.ok) { if (!cached) fail('Не получилось открыть набор. Закрой это окно и открой его еще раз.'); return; }
+      if (!res.body || !res.body.ok) { if (!cached) fail('Не получилось открыть набор. Закройте это окно и откройте его еще раз.'); return; }
       store(CK, JSON.stringify({ t: Date.now(), files: res.body.files || {} }));
       ready(res.body.files || {});
     })
-    .catch(function () { if (!cached) fail('Нет связи. Проверь интернет и открой набор еще раз.'); });
+    .catch(function () { if (!cached) fail('Нет связи. Проверьте интернет и откройте набор еще раз.'); });
 })();
 </script>
 </body>
