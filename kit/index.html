@@ -318,6 +318,11 @@
   .topbar.on { opacity: 1; transform: none; }
   .state { padding: 56px 28px; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.5; }
   .state a { color: var(--green); text-decoration: none; font-weight: 700; }
+  .cta { margin: 26px auto 0; width: 100%; max-width: 320px; height: 52px; border-radius: 26px; display: flex; align-items: center; justify-content: center;
+    background: var(--green); color: #000; font-size: 16px; font-weight: 800; box-shadow: 0 8px 24px rgba(30, 215, 96, .28);
+    transition: transform 160ms var(--ease-out), opacity 250ms ease; }
+  .cta:active { transform: scale(.97); }
+  .cta[disabled] { opacity: .7; }
   .spin { width: 28px; height: 28px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .15); border-top-color: var(--green); animation: r .9s linear infinite; }
   @keyframes r { to { transform: rotate(360deg); } }
   [hidden] { display: none !important; }
@@ -832,6 +837,20 @@
 
   if (!tg || !tg.initData) { fail('Набор открывается в Телеграме, через бота <a href="' + BOT + '">@regressia_dushi_bot</a>.'); return; }
 
+  // Нет оплаты: кнопка просит бота прислать шаг оплаты и закрывает окно, человек сразу видит реквизиты в чате
+  var PAY_API = API.replace(/\/kit$/, '/pay');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#goPay');
+    if (!b || b.disabled) return;
+    b.disabled = true; b.textContent = 'Открываю оплату…'; haptic('medium');
+    var done = false;
+    function bye() { if (done) return; done = true; try { tg.close(); } catch (er) {} }
+    fetch(PAY_API, { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ initData: tg.initData }) })
+      .then(function (r) { if (!r.ok) throw new Error('pay'); bye(); })
+      .catch(function () { try { if (tg.openTelegramLink) tg.openTelegramLink(BOT); } catch (er) {} bye(); });
+    setTimeout(bye, 8000);
+  });
+
   function ready(f) {
     dataDone = true;
     // Данные пришли раньше, чем появилась страница: скелетон не нужен вовсе
@@ -861,7 +880,7 @@
     .then(function (res) {
       if (res.status === 403) {
         try { localStorage.removeItem(CK); } catch (e) {}
-        fail('Доступ к набору пока не открыт.<br><br>Если оплата уже отправлена, подожди немного: как только я увижу перевод, бот пришлет кнопку.');
+        fail('Доступ к набору пока не открыт.<br><br>Если оплата уже отправлена, подожди немного: как только я увижу перевод, бот пришлет кнопку.<button class="cta" id="goPay" type="button">Перейти к оплате</button>');
         return;
       }
       if (!res.body || !res.body.ok) { if (!cached) fail('Не получилось открыть набор. Закрой это окно и открой его еще раз.'); return; }
